@@ -1,10 +1,10 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:math';
 
 import 'package:http/http.dart' as http;
 
 import '../models/order.dart';
+import 'demo_data.dart';
 
 abstract class OrdersRepository {
   /// Pedidos del cliente, más recientes primero. Emite de nuevo cuando cambian.
@@ -31,6 +31,10 @@ abstract class OrdersRepository {
 
 /// Sin API: todo vive en memoria. Sirve para demostrar en un solo celular.
 class MemoryOrdersRepository implements OrdersRepository {
+  MemoryOrdersRepository({List<Order> seed = const []}) {
+    _orders.addAll(seed);
+  }
+
   final List<Order> _orders = [];
   final StreamController<void> _changes = StreamController<void>.broadcast();
   int _seq = 0;
@@ -79,8 +83,7 @@ class MemoryOrdersRepository implements OrdersRepository {
 
   @override
   Future<Order> create(Order draft) async {
-    final code = (1000 + Random().nextInt(9000)).toString();
-    final saved = draft.copyWith(id: 'ord-${++_seq}', deliveryCode: code);
+    final saved = draft.copyWith(id: 'ord-${++_seq}', deliveryCode: demoDeliveryCode);
     _orders.add(saved);
     _changes.add(null);
     return saved;

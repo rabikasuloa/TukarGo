@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:tukargo/core/data/demo_data.dart';
 import 'package:tukargo/core/data/orders_repository.dart';
 import 'package:tukargo/core/models/order.dart';
 
@@ -24,6 +25,7 @@ Order _draft() => Order(
     );
 
 void main() {
+  _demoTests();
   const driver = Driver(name: 'Jhonatan Ruiz', plate: 'MTC-482');
 
   test('el pedido publicado aparece en la bandeja y sale al aceptarlo', () async {
@@ -51,5 +53,21 @@ void main() {
     await repo.setStatus(order.id, OrderStatus.delivered, code: order.deliveryCode);
     final saved = (await repo.watchForUser('3105550101').first).single;
     expect(saved.status, OrderStatus.delivered);
+  });
+}
+
+void _demoTests() {
+  test('sin API la bandeja del motocarrero trae solicitudes de ejemplo', () async {
+    final repo = MemoryOrdersRepository(seed: demoRequests());
+    final available = await repo.watchAvailable().first;
+    expect(available, hasLength(4));
+    expect(available.every((o) => o.status == OrderStatus.published), isTrue);
+  });
+
+  test('en modo demostración el código es el mismo en los dos celulares', () async {
+    final repo = MemoryOrdersRepository();
+    final created = await repo.create(_draft());
+    expect(created.deliveryCode, demoDeliveryCode);
+    expect(demoRequests().first.deliveryCode, demoDeliveryCode);
   });
 }
