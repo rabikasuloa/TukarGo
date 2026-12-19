@@ -1,7 +1,7 @@
 # Plan de demostración
 
 ## Montaje
-- **Plan A (dos celulares):** celular 1 con la app Cliente y celular 2 con la app Motocarrero,
+- **Plan A (dos celulares, es el objetivo):** celular 1 con la app Cliente y celular 2 con la app Motocarrero,
   ambas contra el Worker desplegado (`API_URL`). El cliente pide y el motocarrero acepta y
   avanza el estado en vivo.
 - **Plan B (un solo celular, sin internet):** solo la app Cliente en modo memoria (sin `API_URL`).

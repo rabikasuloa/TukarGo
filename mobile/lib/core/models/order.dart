@@ -96,6 +96,7 @@ class Order {
     required this.createdAt,
     this.storeName,
     this.driver,
+    this.deliveryCode,
   });
 
   final String id;
@@ -117,6 +118,9 @@ class Order {
   final int total;
   final OrderStatus status;
   final Driver? driver;
+
+  /// Código de 4 dígitos que solo conoce el cliente (el API no lo envía a los motocarreros).
+  final String? deliveryCode;
   final DateTime createdAt;
 
   String get title => storeName ?? 'Trasteo';
@@ -126,7 +130,13 @@ class Order {
     return items.map((i) => '${i.qty} x ${i.name}').join(', ');
   }
 
-  Order copyWith({OrderStatus? status, Driver? driver, String? id}) => Order(
+  Order copyWith({
+    OrderStatus? status,
+    Driver? driver,
+    String? id,
+    String? deliveryCode,
+  }) =>
+      Order(
         id: id ?? this.id,
         userId: userId,
         customerName: customerName,
@@ -146,6 +156,7 @@ class Order {
         total: total,
         status: status ?? this.status,
         driver: driver ?? this.driver,
+        deliveryCode: deliveryCode ?? this.deliveryCode,
         createdAt: createdAt,
       );
 
@@ -173,6 +184,7 @@ class Order {
         driver: j['driver'] == null
             ? null
             : Driver.fromJson(j['driver'] as Map<String, dynamic>),
+        deliveryCode: j['delivery_code'] as String?,
         createdAt: DateTime.parse(j['created_at'] as String),
       );
 

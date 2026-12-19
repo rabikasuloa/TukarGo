@@ -148,6 +148,13 @@ class _OrderCard extends StatelessWidget {
             const SizedBox(height: 8),
             Text('Total ${cop(order.total)}', style: AppText.bodyBold),
           ],
+          if (order.deliveryCode != null &&
+              (order.status == OrderStatus.accepted ||
+                  order.status == OrderStatus.pickingUp ||
+                  order.status == OrderStatus.inTransit)) ...[
+            const SizedBox(height: 14),
+            _DeliveryCode(code: order.deliveryCode!),
+          ],
           if (order.status == OrderStatus.published) ...[
             const SizedBox(height: 8),
             TextButton(
@@ -155,14 +162,57 @@ class _OrderCard extends StatelessWidget {
               child: const Text('Cancelar solicitud'),
             ),
           ],
-          if (demoControls && next != null) ...[
+          if (demoControls && !useApi && next != null) ...[
             const SizedBox(height: 8),
             OutlinedButton.icon(
-              onPressed: () => repo.setStatus(order.id, next),
+              onPressed: () => repo.setStatus(
+                order.id,
+                next,
+                code: order.deliveryCode,
+              ),
               icon: const Icon(Icons.fast_forward_outlined, size: 18),
               label: const Text('Avanzar estado (demostración)'),
             ),
           ],
+        ],
+      ),
+    );
+  }
+}
+
+class _DeliveryCode extends StatelessWidget {
+  const _DeliveryCode({required this.code});
+
+  final String code;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: AppColors.greenSoft,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
+        children: [
+          const Text('Código de entrega', style: AppText.bodyBold),
+          const SizedBox(height: 6),
+          Text(
+            code.split('').join(' '),
+            style: const TextStyle(
+              fontSize: 34,
+              fontWeight: FontWeight.w800,
+              letterSpacing: 4,
+              color: AppColors.green,
+            ),
+          ),
+          const SizedBox(height: 6),
+          const Text(
+            'Dígalo al motocarrero solo cuando tenga su pedido en la mano.',
+            textAlign: TextAlign.center,
+            style: AppText.small,
+          ),
         ],
       ),
     );

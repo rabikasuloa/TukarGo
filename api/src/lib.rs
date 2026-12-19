@@ -6,7 +6,7 @@ use rules::{Driver, NewOrder, OrderItem, STATUSES};
 
 const SELECT_ORDER: &str = "SELECT id, user_id, customer_name, customer_phone, kind, store_name, \
     items, pickup_address, dropoff_address, weight_kg, description, payment_method, tip, subtotal, \
-    delivery_fee, handling_fee, total, status, driver_name, driver_plate, created_at FROM orders";
+    delivery_fee, handling_fee, total, status, driver_name, driver_plate, delivery_code, created_at FROM orders";
 
 /// Fila tal como sale de D1: items va como JSON en texto y el conductor en dos columnas.
 #[derive(Deserialize)]
@@ -31,6 +31,7 @@ struct OrderRow {
     status: String,
     driver_name: Option<String>,
     driver_plate: Option<String>,
+    delivery_code: String,
     created_at: String,
 }
 
@@ -56,7 +57,16 @@ struct Order {
     total: i64,
     status: String,
     driver: Option<Driver>,
+    /// Solo se envía al cliente dueño del pedido; el motocarrero debe recibirlo de él.
+    delivery_code: Option<String>,
     created_at: String,
+}
+
+impl Order {
+    fn without_code(mut self) -> Self {
+        self.delivery_code = None;
+        self
+    }
 }
 
 impl From<OrderRow> for Order {
@@ -84,6 +94,7 @@ impl From<OrderRow> for Order {
                 name,
                 plate: r.driver_plate.unwrap_or_default(),
             }),
+            delivery_code: Some(r.delivery_code).filter(|c| !c.is_empty()),
             created_at: r.created_at,
         }
     }
@@ -94,6 +105,8 @@ struct StatusUpdate {
     status: String,
     #[serde(default)]
     driver: Option<Driver>,
+    #[serde(default)]
+    code: Option<String>,
 }
 
 fn json_error(msg: &str, status: u16) -> Result<Response> {
@@ -142,10 +155,12 @@ async fn fetch_order(db: &D1Database, id: &str) -> Result<Option<Order>> {
 /// GET /orders?user_id=X&status=a,b  (al menos un filtro)
 async fn list_orders(req: Request, ctx: RouteContext<()>) -> Result<Response> {
     let mut user_id: Option<String> = None;
+    let mut driver_plate: Option<String> = None;
     let mut statuses: Vec<String> = Vec::new();
     for (k, v) in req.url()?.query_pairs() {
         match k.as_ref() {
             "user_id" if !v.is_empty() => user_id = Some(v.into_owned()),
+            "driver_plate" if !v.is_empty() => driver_plate = Some(v.into_owned()),
             "status" => {
                 for s in v.split(',').map(str::trim).filter(|s| !s.is_empty()) {
                     if !STATUSES.contains(&s) {
@@ -157,8 +172,8 @@ async fn list_orders(req: Request, ctx: RouteContext<()>) -> Result<Response> {
             _ => {}
         }
     }
-    if user_id.is_none() && statuses.is_empty() {
-        return json_error("indique user_id o status", 400);
+    if user_id.is_none() && driver_plate.is_none() && statuses.is_empty() {
+        return json_error("indique user_id, driver_plate o status", 400);
     }
 
     let mut sql = format!("{SELECT_ORDER} WHERE 1 = 1");
@@ -166,6 +181,10 @@ async fn list_orders(req: Request, ctx: RouteContext<()>) -> Result<Response> {
     if let Some(u) = user_id.as_deref() {
         args.push(D1Type::Text(u));
         sql.push_str(&format!(" AND user_id = ?{}", args.len()));
+    }
+    if let Some(d) = driver_plate.as_deref() {
+        args.push(D1Type::Text(d));
+        sql.push_str(&format!(" AND driver_plate = ?{}", args.len()));
     }
     if !statuses.is_empty() {
         let marks: Vec<String> = statuses
@@ -186,7 +205,18 @@ async fn list_orders(req: Request, ctx: RouteContext<()>) -> Result<Response> {
         .all()
         .await?
         .results::<OrderRow>()?;
-    let orders: Vec<Order> = rows.into_iter().map(Order::from).collect();
+    // El código de entrega solo lo ve el cliente al listar sus propios pedidos.
+    let orders: Vec<Order> = rows
+        .into_iter()
+        .map(Order::from)
+        .map(|o| {
+            if user_id.is_some() {
+                o
+            } else {
+                o.without_code()
+            }
+        })
+        .collect();
     Response::from_json(&orders)
 }
 
@@ -194,7 +224,7 @@ async fn get_order(_req: Request, ctx: RouteContext<()>) -> Result<Response> {
     let id = ctx.param("id").cloned().unwrap_or_default();
     let db = ctx.env.d1("DB")?;
     match fetch_order(&db, &id).await? {
-        Some(o) => Response::from_json(&o),
+        Some(o) => Response::from_json(&o.without_code()),
         None => json_error("pedido no encontrado", 404),
     }
 }
@@ -208,13 +238,14 @@ async fn create_order(mut req: Request, ctx: RouteContext<()>) -> Result<Respons
         return json_error(msg, 400);
     }
     let id = uuid_v4();
+    let code = rules::delivery_code(random_u16());
     let items = serde_json::to_string(&body.items).unwrap_or_else(|_| "[]".into());
     let db = ctx.env.d1("DB")?;
     db.prepare(
         "INSERT INTO orders (id, user_id, customer_name, customer_phone, kind, store_name, items, \
          pickup_address, dropoff_address, weight_kg, description, payment_method, tip, subtotal, \
-         delivery_fee, handling_fee, total) \
-         VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,?15,?16,?17)",
+         delivery_fee, handling_fee, total, delivery_code) \
+         VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,?15,?16,?17,?18)",
     )
     .bind_refs(&[
         D1Type::Text(&id),
@@ -237,6 +268,7 @@ async fn create_order(mut req: Request, ctx: RouteContext<()>) -> Result<Respons
         D1Type::Integer(body.delivery_fee as i32),
         D1Type::Integer(body.handling_fee as i32),
         D1Type::Integer(body.total as i32),
+        D1Type::Text(&code),
     ])?
     .run()
     .await?;
@@ -260,6 +292,14 @@ async fn update_status(mut req: Request, ctx: RouteContext<()>) -> Result<Respon
         rules::check_status_update(&current.status, &body.status, body.driver.is_some())
     {
         return json_error(msg, code);
+    }
+    if body.status == "delivered"
+        && !rules::code_matches(
+            current.delivery_code.as_deref().unwrap_or(""),
+            body.code.as_deref().unwrap_or(""),
+        )
+    {
+        return json_error("código de entrega incorrecto", 403);
     }
 
     // Condicionar al estado leído evita que dos motocarreros acepten el mismo pedido.
@@ -288,9 +328,15 @@ async fn update_status(mut req: Request, ctx: RouteContext<()>) -> Result<Respon
         return json_error("el pedido cambió de estado, intente de nuevo", 409);
     }
     match fetch_order(&db, &id).await? {
-        Some(o) => Response::from_json(&o),
+        Some(o) => Response::from_json(&o.without_code()),
         None => json_error("pedido no encontrado", 404),
     }
+}
+
+fn random_u16() -> u16 {
+    let mut b = [0u8; 2];
+    let _ = getrandom::getrandom(&mut b);
+    u16::from_le_bytes(b)
 }
 
 /// UUID v4 usando el RNG criptográfico de la plataforma.

@@ -99,6 +99,17 @@ pub fn validate_new(o: &NewOrder) -> Result<(), &'static str> {
     Ok(())
 }
 
+/// Código de 4 dígitos a partir de un número aleatorio.
+pub fn delivery_code(n: u16) -> String {
+    format!("{:04}", n % 10000)
+}
+
+/// Compara sin distinguir espacios alrededor; un código vacío nunca coincide.
+pub fn code_matches(expected: &str, given: &str) -> bool {
+    let expected = expected.trim();
+    !expected.is_empty() && expected == given.trim()
+}
+
 pub fn can_transition(from: &str, to: &str) -> bool {
     matches!(
         (from, to),
@@ -252,5 +263,19 @@ mod tests {
                 .0,
             409
         );
+    }
+
+    #[test]
+    fn delivery_code_has_four_digits() {
+        assert_eq!(delivery_code(7), "0007");
+        assert_eq!(delivery_code(65535), "5535");
+        assert_eq!(delivery_code(1234).len(), 4);
+    }
+
+    #[test]
+    fn code_must_match_and_not_be_empty() {
+        assert!(code_matches("4829", " 4829 "));
+        assert!(!code_matches("4829", "4820"));
+        assert!(!code_matches("", ""));
     }
 }

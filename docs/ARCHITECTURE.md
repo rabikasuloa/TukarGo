@@ -36,6 +36,7 @@ código HTTP que corresponda. Los modelos Dart equivalentes están en
 | `tip`, `subtotal`, `delivery_fee`, `handling_fee`, `total` | integer | pesos COP, sin decimales |
 | `status` | enum | ver abajo |
 | `driver` | `{name, plate}` \| null | se llena al aceptar |
+| `delivery_code` | string \| null | 4 dígitos que genera el servidor. Solo lo recibe el cliente (`POST /orders` y `GET /orders?user_id=`); a los motocarreros se les omite |
 | `created_at` | string ISO-8601 UTC | |
 
 `OrderItem`: `{product_id, name, qty, weight_kg, unit_price}`.
@@ -43,7 +44,7 @@ código HTTP que corresponda. Los modelos Dart equivalentes están en
 ### Estados
 
 `published → accepted → picking_up → in_transit → delivered`, o `cancelled`
-(el cliente puede cancelar mientras esté `published`).
+(el cliente puede cancelar mientras esté `published`). Dos motocarreros que acepten a la vez: el segundo recibe 409.
 
 ### Rutas
 
@@ -52,11 +53,12 @@ código HTTP que corresponda. Los modelos Dart equivalentes están en
 | GET | `/health` | | `{"ok":true}` |
 | POST | `/orders` | `Order` (sin `id`) | `201 Order` |
 | GET | `/orders?user_id=X` | | `Order[]` del cliente, recientes primero |
-| GET | `/orders?status=published` | | `Order[]` disponibles para el motocarrero |
+| GET | `/orders?status=published` | | `Order[]` disponibles para el motocarrero (sin `delivery_code`) |
+| GET | `/orders?driver_plate=MTC-482` | | `Order[]` de un motocarro (sin `delivery_code`) |
 | GET | `/orders/:id` | | `Order` o `404` |
-| PATCH | `/orders/:id/status` | `{status, driver?}` | `Order` |
+| PATCH | `/orders/:id/status` | `{status, driver?, code?}` | `Order`. `driver` es obligatorio al pasar a `accepted`; `code` es obligatorio al pasar a `delivered` (403 si no coincide) |
 
-El servidor debe validar: `weight_kg <= 550`, transiciones de estado en orden y que
+El servidor valida: `weight_kg <= 550`, transiciones de estado en orden y que
 `total = subtotal + delivery_fee + handling_fee + tip`.
 
 La app Cliente consulta `GET /orders?user_id=` cada 5 segundos (no hay push ni
