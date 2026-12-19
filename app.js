@@ -550,10 +550,17 @@ const TRACKING_STEPS = [
 ];
 
 const MOTOCARRO_POSITIONS = [
-  { x: 52, y: 108 },
-  { x: 118, y: 66 },
-  { x: 205, y: 58 },
-  { x: 278, y: 95 }
+  { x: 48, y: 126 },
+  { x: 128, y: 62 },
+  { x: 218, y: 62 },
+  { x: 286, y: 118 }
+];
+
+const ROUTE_PATHS_BY_STEP = [
+  'M48 126',
+  'M48 126 L48 62 L128 62',
+  'M48 126 L48 62 L218 62',
+  'M48 126 L48 62 L218 62 L218 118 L286 118'
 ];
 
 const state = {
@@ -581,6 +588,7 @@ const state = {
       dropoffLabel: 'Barrio El Ciprés',
       dropoffAddress: 'Calle 10 # 4-15, Barrio El Ciprés, Cartago',
       step: 1,
+      deliveryCode: '4829',
       driver: {
         name: 'Jhonatan Ruiz',
         initials: 'JR',
@@ -907,8 +915,13 @@ function openCartView() {
   document.getElementById('appContent').scrollTop = 0;
 }
 
+function generateDeliveryCode() {
+  return String(Math.floor(1000 + Math.random() * 9000));
+}
+
 function buildTrackingMapSVG(order) {
   const pos = MOTOCARRO_POSITIONS[order.step] || MOTOCARRO_POSITIONS[0];
+  const traveledPath = ROUTE_PATHS_BY_STEP[order.step] || ROUTE_PATHS_BY_STEP[0];
   const stepInfo = TRACKING_STEPS[order.step];
   return `
     <div class="tracking-map">
@@ -916,22 +929,57 @@ function buildTrackingMapSVG(order) {
         <span class="pulse-dot"></span>
         <span>${stepInfo.eta}</span>
       </div>
-      <svg viewBox="0 0 330 140" xmlns="http://www.w3.org/2000/svg">
-        <rect width="330" height="140" fill="#EAF2FA"/>
-        <path d="M0 40 H330 M0 95 H330 M75 0 V140 M170 0 V140 M265 0 V140" stroke="#FFFFFF" stroke-width="8"/>
-        <path d="M10 130 L120 65 L210 55 L285 95" fill="none" stroke="#CBD5E1" stroke-width="4" stroke-dasharray="6 5"/>
-        <path d="M52 108 L118 66 L205 58 L278 95" fill="none" stroke="#059669" stroke-width="3.5" stroke-linecap="round"/>
+      <svg viewBox="0 0 330 165" xmlns="http://www.w3.org/2000/svg">
+        <!-- Base urbana y manzanas -->
+        <rect width="330" height="165" fill="#E6ECF3"/>
+        <rect x="60" y="18" width="56" height="34" rx="5" fill="#DCE4EE"/>
+        <rect x="140" y="18" width="66" height="34" rx="5" fill="#D1FAE5"/>
+        <rect x="230" y="18" width="84" height="34" rx="5" fill="#DCE4EE"/>
+        <rect x="60" y="72" width="56" height="38" rx="5" fill="#DCE4EE"/>
+        <rect x="140" y="72" width="66" height="38" rx="5" fill="#DCE4EE"/>
+        <rect x="230" y="72" width="84" height="38" rx="5" fill="#DCE4EE"/>
+        <rect x="60" y="130" width="56" height="28" rx="5" fill="#DCE4EE"/>
+        <rect x="140" y="130" width="66" height="28" rx="5" fill="#D1FAE5"/>
 
-        <circle cx="118" cy="66" r="7" fill="#0F2942"/>
-        <text x="118" y="52" text-anchor="middle" font-size="9" font-weight="700" fill="#0F2942">${order.pickupLabel}</text>
+        <!-- Calles y carreras (borde + calzada blanca) -->
+        <g stroke="#CBD5E1" stroke-width="14" stroke-linecap="round" fill="none">
+          <path d="M0 62 H330 M0 118 H330 M48 0 V165 M128 0 V165 M218 0 V165"/>
+        </g>
+        <g stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" fill="none">
+          <path d="M0 62 H330 M0 118 H330 M48 0 V165 M128 0 V165 M218 0 V165"/>
+        </g>
 
-        <circle cx="278" cy="95" r="7" fill="#10B981"/>
-        <text x="275" y="116" text-anchor="middle" font-size="9" font-weight="700" fill="#065F46">${order.dropoffLabel}</text>
+        <!-- Nombres de calles de Cartago -->
+        <text x="86" y="65" font-size="6.5" font-weight="700" fill="#64748B">Cll 10</text>
+        <text x="168" y="121" font-size="6.5" font-weight="700" fill="#64748B">Cll 14</text>
+        <text x="131" y="152" font-size="6.5" font-weight="700" fill="#64748B">Cra 5</text>
+        <text x="221" y="152" font-size="6.5" font-weight="700" fill="#64748B">Cra 8</text>
 
+        <!-- Ruta completa por las calles (pendiente) -->
+        <path d="M48 126 L48 62 L218 62 L218 118 L286 118" fill="none" stroke="#94A3B8" stroke-width="4" stroke-dasharray="5 5" stroke-linejoin="round" stroke-linecap="round"/>
+
+        <!-- Ruta ya recorrida por el motocarro -->
+        <path d="${traveledPath}" fill="none" stroke="#059669" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+
+        <!-- Pin Tienda / Recogida -->
+        <g transform="translate(128, 62)">
+          <circle r="7" fill="#0F2942" stroke="#FFFFFF" stroke-width="2"/>
+          <rect x="-34" y="-23" width="68" height="14" rx="7" fill="#0F2942"/>
+          <text y="-13.5" text-anchor="middle" font-size="7.5" font-weight="700" fill="#FFFFFF">${order.pickupLabel}</text>
+        </g>
+
+        <!-- Pin Destino / Entrega -->
+        <g transform="translate(286, 118)">
+          <circle r="7" fill="#10B981" stroke="#FFFFFF" stroke-width="2"/>
+          <rect x="-36" y="11" width="72" height="14" rx="7" fill="#065F46"/>
+          <text y="20.5" text-anchor="middle" font-size="7.5" font-weight="700" fill="#FFFFFF">${order.dropoffLabel}</text>
+        </g>
+
+        <!-- Motocarro en vivo con radar -->
         <g transform="translate(${pos.x}, ${pos.y})">
-          <circle r="15" fill="rgba(5, 150, 105, 0.22)"/>
-          <circle r="10" fill="#059669" stroke="#FFFFFF" stroke-width="2.5"/>
-          <text y="3.5" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF">M</text>
+          <circle class="moto-radar" r="16" fill="rgba(5, 150, 105, 0.35)"/>
+          <circle r="11" fill="#059669" stroke="#FFFFFF" stroke-width="2.5"/>
+          <path d="M-4 2 H4 V-1 L2 -4 H-3 L-4 -1 Z" fill="#FFFFFF"/>
         </g>
       </svg>
     </div>
@@ -984,6 +1032,14 @@ function renderOrders() {
           </div>
         </div>
         <span style="font-size:12px;font-weight:800;color:#0F2942;">En vivo</span>
+      </div>
+
+      <div class="delivery-pin-box ${isDelivered ? 'verified' : ''}">
+        <div class="pin-texts">
+          <strong>${isDelivered ? '✓ Entrega confirmada con código' : 'Código de entrega para el motocarro'}</strong>
+          <span>${isDelivered ? 'El conductor validó tu pedido completo.' : 'Dáselo al conductor solo cuando recibas tu pedido completo.'}</span>
+        </div>
+        <div class="pin-digits">${isDelivered ? `✓ ${order.deliveryCode}` : order.deliveryCode}</div>
       </div>
 
       ${
@@ -1147,6 +1203,7 @@ document.getElementById('confirmOrderBtn').addEventListener('click', () => {
     dropoffLabel: state.intercityName !== 'Cartago' ? state.intercityName : deliveryAddr.split(',')[0].slice(0, 18),
     dropoffAddress: deliveryAddr,
     step: 0,
+    deliveryCode: generateDeliveryCode(),
     driver: {
       name: 'Carlos Méndez',
       initials: 'CM',
@@ -1189,6 +1246,7 @@ trasteoForm.addEventListener('submit', (e) => {
     dropoffLabel: 'Entrega',
     dropoffAddress: dropoff,
     step: 1,
+    deliveryCode: generateDeliveryCode(),
     driver: {
       name: 'Andrés Gómez',
       initials: 'AG',
