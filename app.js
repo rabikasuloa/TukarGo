@@ -559,8 +559,6 @@ const MOTOCARRO_POSITIONS = [
 const state = {
   user: {
     name: 'Don Carlos',
-    docType: 'C.C.',
-    docNum: '1.112.456.789',
     phone: '312 456 7890',
     email: 'carlos@tukargo.co',
     city: 'Cartago'
@@ -633,7 +631,6 @@ function syncAddressLabels() {
   document.getElementById('profileAvatar').textContent = initials || 'TK';
   document.getElementById('profileName').textContent = state.user.name;
   document.getElementById('profileCity').textContent = `${state.user.city}, Colombia`;
-  document.getElementById('profileDocLabel').textContent = `${state.user.docType} ${state.user.docNum}`;
   document.getElementById('profilePhoneLabel').textContent = state.user.phone;
   document.getElementById('profileEmailLabel').textContent = state.user.email;
 }
@@ -1003,6 +1000,13 @@ function renderOrders() {
       const target = state.orders.find((o) => o.id === btn.dataset.advance);
       if (target && target.step < TRACKING_STEPS.length - 1) {
         target.step += 1;
+        if (target.step === TRACKING_STEPS.length - 1) {
+          SoundFX.tukargo('¡TuKarGO! Tu pedido ha llegado');
+          showToast('🎉 ¡TuKarGO! Tu pedido ha llegado');
+        } else {
+          SoundFX.motocarro();
+          showToast('Motocarro avanzó en la ruta');
+        }
         renderOrders();
       }
     });
@@ -1227,6 +1231,7 @@ function enterApp() {
   authScreen.classList.add('hidden');
   mainAppShell.classList.remove('hidden');
   switchTab('home');
+  SoundFX.tukargo('¡TuKarGO!');
 }
 
 tabLoginBtn.addEventListener('click', () => {
@@ -1270,8 +1275,6 @@ registerForm.addEventListener('submit', (e) => {
   const addr = document.getElementById('regAddress').value.trim();
   state.user = {
     name: document.getElementById('regName').value.trim(),
-    docType: document.getElementById('regDocType').value,
-    docNum: document.getElementById('regDocNum').value.trim(),
     phone: document.getElementById('regPhone').value.trim(),
     email: document.getElementById('regEmail').value.trim(),
     city
@@ -1300,7 +1303,7 @@ const SoundFX = (() => {
     return ctx;
   }
 
-  function tone(freq, duration, type = 'sine', gainVal = 0.08, delay = 0) {
+  function tone(freq, duration, type = 'triangle', gainVal = 0.25, delay = 0) {
     if (!enabled) return;
     const c = getCtx();
     if (!c) return;
@@ -1308,7 +1311,8 @@ const SoundFX = (() => {
     const gain = c.createGain();
     osc.type = type;
     osc.frequency.setValueAtTime(freq, c.currentTime + delay);
-    gain.gain.setValueAtTime(gainVal, c.currentTime + delay);
+    gain.gain.setValueAtTime(0.001, c.currentTime + delay);
+    gain.gain.linearRampToValueAtTime(gainVal, c.currentTime + delay + 0.015);
     gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + delay + duration);
     osc.connect(gain);
     gain.connect(c.destination);
@@ -1319,28 +1323,58 @@ const SoundFX = (() => {
   return {
     toggle() {
       enabled = !enabled;
-      if (enabled) this.tap();
+      if (enabled) this.tukargo('¡TuKarGO!');
+      else if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       return enabled;
     },
     isEnabled: () => enabled,
-    tap: () => tone(520, 0.055, 'sine', 0.06),
+    tap: () => tone(560, 0.06, 'sine', 0.18),
     add: () => {
-      tone(587, 0.06, 'triangle', 0.08, 0);
-      tone(880, 0.09, 'triangle', 0.08, 0.045);
+      tone(587, 0.07, 'triangle', 0.25, 0);
+      tone(880, 0.11, 'triangle', 0.25, 0.05);
     },
-    remove: () => tone(360, 0.07, 'sine', 0.07),
+    remove: () => tone(360, 0.08, 'sine', 0.2, 0),
     success: () => {
-      tone(523.25, 0.09, 'triangle', 0.09, 0);
-      tone(659.25, 0.09, 'triangle', 0.09, 0.08);
-      tone(783.99, 0.18, 'triangle', 0.1, 0.16);
+      tone(523.25, 0.1, 'triangle', 0.28, 0);
+      tone(659.25, 0.1, 'triangle', 0.28, 0.09);
+      tone(783.99, 0.2, 'triangle', 0.3, 0.18);
     },
     motocarro: () => {
-      tone(440, 0.08, 'sawtooth', 0.04, 0);
-      tone(554.37, 0.1, 'sawtooth', 0.04, 0.11);
+      tone(440, 0.09, 'sawtooth', 0.14, 0);
+      tone(554.37, 0.12, 'sawtooth', 0.14, 0.12);
     },
     error: () => {
-      tone(220, 0.12, 'square', 0.05, 0);
-      tone(175, 0.15, 'square', 0.05, 0.11);
+      tone(220, 0.12, 'square', 0.15, 0);
+      tone(175, 0.16, 'square', 0.15, 0.12);
+    },
+    tukargo: (phrase = 'TuKarGO') => {
+      if (!enabled) return;
+      // Jingle característico de 3 notas ("Tu - Kar - GO!")
+      tone(523.25, 0.11, 'triangle', 0.32, 0);
+      tone(659.25, 0.11, 'triangle', 0.32, 0.11);
+      tone(1046.5, 0.28, 'triangle', 0.36, 0.22);
+      tone(1046.5, 0.28, 'sine', 0.22, 0.22);
+
+      if ('speechSynthesis' in window) {
+        try {
+          if (window.speechSynthesis.speaking) {
+            window.speechSynthesis.cancel();
+          }
+          const utter = new SpeechSynthesisUtterance(phrase);
+          const voices = window.speechSynthesis.getVoices();
+          const esVoice =
+            voices.find((v) => v.lang === 'es-CO') ||
+            voices.find((v) => v.lang.startsWith('es'));
+          if (esVoice) utter.voice = esVoice;
+          utter.lang = 'es-CO';
+          utter.volume = 1.0;
+          utter.rate = 1.0;
+          utter.pitch = 1.1;
+          window.speechSynthesis.speak(utter);
+        } catch (err) {
+          console.warn('SpeechSynthesis no disponible:', err);
+        }
+      }
     }
   };
 })();
@@ -1422,13 +1456,7 @@ document.addEventListener('click', (e) => {
     pulseCartBar();
   } else if (btn.classList.contains('minus')) {
     SoundFX.remove();
-  } else if (btn.matches('[data-advance]')) {
-    SoundFX.motocarro();
-    showToast('Motocarro avanzó en la ruta');
-  } else if (
-    btn.id === 'confirmOrderBtn' ||
-    btn.id === 'quickDemoBtn'
-  ) {
+  } else if (btn.id === 'confirmOrderBtn') {
     SoundFX.success();
   } else if (
     btn.classList.contains('cat-chip') ||
