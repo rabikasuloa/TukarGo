@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TuKarGO — Portal de Empresas y Ferreterías</title>
+  <link rel="icon" type="image/jpeg" href="assets/tukargo-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="empresas.css" />
+</head>
+<body>
+  <!-- PANTALLA DE INSCRIPCIÓN / INGRESO EMPRESA -->
+  <div id="companyAuthView" class="auth-wrap">
+    <div class="auth-box">
+      <div class="auth-brand">
+        <img src="assets/tukargo-logo.jpg" alt="TuKarGO" />
+        <div>
+          <h1>TuKar<span>GO</span> Empresas</h1>
+          <p>Inscribe tu ferretería, bodega o almacén y despacha pedidos en motocarro.</p>
+        </div>
+      </div>
+
+      <form id="companyRegisterForm" class="form-grid">
+        <div class="field full">
+          <label for="compName">Nombre de la empresa o ferretería</label>
+          <input type="text" id="compName" placeholder="Ej. Ferretería La Economía" required />
+        </div>
+
+        <div class="field">
+          <label for="compCategory">Categoría</label>
+          <select id="compCategory">
+            <option value="ferreteria">Ferretería</option>
+            <option value="cielorrasos">Cielorraso en PVC</option>
+            <option value="electrodomesticos">Electrodomésticos</option>
+            <option value="muebleria">Mueblerías</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="compNit">NIT</label>
+          <input type="text" id="compNit" placeholder="Ej. 900.456.789-1" required />
+        </div>
+
+        <div class="field">
+          <label for="compPhone">Teléfono / WhatsApp</label>
+          <input type="tel" id="compPhone" placeholder="Ej. 314 555 9012" required />
+        </div>
+
+        <div class="field">
+          <label for="compAddress">Dirección exacta (punto de recogida)</label>
+          <input type="text" id="compAddress" placeholder="Ej. Cra 5 # 12-40, Centro, Cartago" required />
+        </div>
+
+        <div class="field full actions-row">
+          <button type="submit" class="btn-primary">Inscribir empresa e ingresar</button>
+          <button type="button" class="btn-secondary" id="demoCompanyBtn">Entrar como Ferretería El Constructor (Demo)</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DASHBOARD EMPRESA -->
+  <div id="companyDashboard" class="dash-wrap hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <img src="assets/tukargo-logo.jpg" alt="TuKarGO" class="topbar-logo" />
+        <div>
+          <h2 id="dashCompanyName">Ferretería El Constructor</h2>
+          <span id="dashCompanyMeta">Cra 5 # 12-40, Centro, Cartago • Ferretería</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="daily-code-pill">
+          <span>Código diario de tienda</span>
+          <strong id="dailyStoreCode">3104</strong>
+          <button type="button" id="regenDailyCodeBtn" title="Generar nuevo código">↻</button>
+        </div>
+        <button type="button" class="btn-logout" id="compLogoutBtn">Salir</button>
+      </div>
+    </header>
+
+    <main class="dash-grid">
+      <!-- COLUMNA IZQUIERDA: ÓRDENES POR ORDEN DE LLEGADA -->
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Órdenes recibidas (por orden de llegada)</h3>
+            <p>Verifica quién recoge, los materiales solicitados y entrega el código de salida al completar la carga.</p>
+          </div>
+          <span class="count-badge" id="compOrdersCount">0 órdenes</span>
+        </div>
+
+        <div id="compOrdersList" class="orders-stack"></div>
+      </section>
+
+      <!-- COLUMNA DERECHA: INGRESAR PRODUCTOS Y CATÁLOGO -->
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Ingresar productos al catálogo</h3>
+            <p>Los productos que agregues aquí quedan visibles al instante en la App de Clientes.</p>
+          </div>
+        </div>
+
+        <form id="addProductForm" class="prod-form">
+          <div class="field full">
+            <label for="prodName">Nombre del producto</label>
+            <input type="text" id="prodName" placeholder="Ej. Teja Termoacústica 3.0m" required />
+          </div>
+
+          <div class="field">
+            <label for="prodPrice">Precio (COP)</label>
+            <input type="number" id="prodPrice" min="500" placeholder="Ej. 65000" required />
+          </div>
+
+          <div class="field">
+            <label for="prodWeight">Peso (kg)</label>
+            <input type="number" id="prodWeight" min="0.1" step="0.1" max="550" placeholder="Ej. 14" required />
+          </div>
+
+          <div class="field">
+            <label for="prodDims">Medidas</label>
+            <input type="text" id="prodDims" placeholder="Ej. 300 x 105 cm" required />
+          </div>
+
+          <div class="field">
+            <label for="prodCoverage">M² que cubre</label>
+            <input type="text" id="prodCoverage" placeholder="Ej. 2.8 m²" required />
+          </div>
+
+          <div class="field full">
+            <label for="prodSpecs">Descripción / Ficha técnica</label>
+            <input type="text" id="prodSpecs" placeholder="Ej. UPVC tricapa con filtro UV" required />
+          </div>
+
+          <label class="check-row full">
+            <input type="checkbox" id="prodDelicate" />
+            <span>Producto delicado (aplica recargo de manejo especial +$8.000)</span>
+          </label>
+
+          <button type="submit" class="btn-primary full">Agregar producto al almacén</button>
+        </form>
+
+        <h4 class="subhead">Productos registrados (<span id="prodCount">0</span>)</h4>
+        <div id="compProductsList" class="prods-stack"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast hidden" id="compToast"></div>
+  <script src="empresas.js?v=1"></script>
+</body>
+</html>

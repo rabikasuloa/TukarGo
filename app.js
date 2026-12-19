@@ -1591,6 +1591,32 @@ window.addEventListener('storage', (e) => {
   }
 });
 
+function loadCustomStoresAndProducts() {
+  try {
+    const customStores = JSON.parse(localStorage.getItem('tukargo_custom_stores') || '[]');
+    customStores.forEach((st) => {
+      const cat = STORES_DATA[st.category];
+      if (cat && !cat.some((x) => x.id === st.id)) {
+        cat.unshift(st);
+      }
+    });
+
+    const customProds = JSON.parse(localStorage.getItem('tukargo_custom_products') || '[]');
+    customProds.forEach((prod) => {
+      Object.values(STORES_DATA).forEach((catList) => {
+        catList.forEach((store) => {
+          if (store.id === prod.storeId || store.name === prod.storeName) {
+            if (!store.products.some((p) => p.id === prod.id)) {
+              store.products.unshift(prod);
+            }
+          }
+        });
+      });
+    });
+  } catch (_) {}
+}
+
+loadCustomStoresAndProducts();
 syncAddressLabels();
 renderCategory();
 renderOrders();
