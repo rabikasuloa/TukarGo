@@ -39,15 +39,17 @@ npx wrangler dev                          # http://localhost:8787
 # App (genera las carpetas de plataforma la primera vez)
 cd mobile
 flutter create --org com.tukargo --project-name tukargo --platforms=android,ios .
-flutter run --dart-define=API_URL=http://10.0.2.2:8787
+flutter run -t lib/main_cliente.dart --dart-define=API_URL=http://10.0.2.2:8787      # app Cliente
+flutter run -t lib/main_motocarrero.dart --dart-define=API_URL=http://10.0.2.2:8787   # app Motocarrero
 ```
 
 ## CI/CD
 
-- **CI** (`ci.yml`): fmt, clippy y build wasm del API; analyze y test de Flutter.
+- **CI** (`ci.yml`): fmt, clippy y build wasm del API; analyze y test de Flutter (versión 3.44.9 fijada en los workflows).
 - **Deploy API** (`deploy-api.yml`): migraciones D1 + `wrangler deploy` al hacer push a `main` con cambios en `api/`.
   Requiere los secrets `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID`.
-- **Build Android** (`android-build.yml`): APK release como artefacto, manual o al crear un tag `v*`.
+- **Build Android** (`android-build.yml`): un APK release por app (`tukargo-cliente-apk` y
+  `tukargo-motocarrero-apk`), manual o al crear un tag `v*`.
   Opcional: variable de repo `API_URL` con la URL del Worker.
 
 ## Pendiente
