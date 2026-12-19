@@ -58,19 +58,22 @@ class _NewOrderScreenState extends State<NewOrderScreen> {
           children: [
             TextFormField(
               controller: _pickup,
-              decoration: const InputDecoration(labelText: 'Dirección de recogida'),
+              decoration:
+                  const InputDecoration(labelText: 'Dirección de recogida'),
               validator: _required,
             ),
             const SizedBox(height: 12),
             TextFormField(
               controller: _dropoff,
-              decoration: const InputDecoration(labelText: 'Dirección de entrega'),
+              decoration:
+                  const InputDecoration(labelText: 'Dirección de entrega'),
               validator: _required,
             ),
             const SizedBox(height: 12),
             TextFormField(
               controller: _desc,
-              decoration: const InputDecoration(labelText: 'Descripción (opcional)'),
+              decoration:
+                  const InputDecoration(labelText: 'Descripción (opcional)'),
               maxLines: 2,
             ),
             const SizedBox(height: 24),

@@ -63,7 +63,9 @@ class _OrdersScreenState extends State<OrdersScreen> {
                 return ListTile(
                   leading: const Icon(Icons.local_shipping_outlined),
                   title: Text('${o.pickupAddress} → ${o.dropoffAddress}'),
-                  subtitle: Text(o.description.isEmpty ? o.statusLabel : '${o.statusLabel} · ${o.description}'),
+                  subtitle: Text(o.description.isEmpty
+                      ? o.statusLabel
+                      : '${o.statusLabel} · ${o.description}'),
                 );
               },
             );

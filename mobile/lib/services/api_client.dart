@@ -5,10 +5,11 @@ import 'package:http/http.dart' as http;
 import '../models/order.dart';
 
 /// URL del API; se puede sobreescribir en build:
-/// flutter run --dart-define=API_URL=https://tukargo-api.<tu-subdominio>.workers.dev
+/// flutter run --dart-define=API_URL=`https://tukargo-api.<tu-subdominio>.workers.dev`
 const String apiUrl = String.fromEnvironment(
   'API_URL',
-  defaultValue: 'http://10.0.2.2:8787', // wrangler dev desde el emulador Android
+  defaultValue:
+      'http://10.0.2.2:8787', // wrangler dev desde el emulador Android
 );
 
 class ApiClient {
