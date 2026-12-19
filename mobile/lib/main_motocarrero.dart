@@ -1,24 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-import 'core/theme.dart';
+import 'core/config.dart';
+import 'core/data/orders_repository.dart';
+import 'motocarrero/app.dart';
+import 'motocarrero/state/session.dart';
 
-/// App Motocarrero: punto de entrada para quien la desarrolle.
-/// Use lib/core (modelos, repositorios, tema) y cree sus pantallas en
-/// lib/motocarrero/. Ejecutar: flutter run -t lib/main_motocarrero.dart
-void main() => runApp(const _MotocarreroApp());
-
-class _MotocarreroApp extends StatelessWidget {
-  const _MotocarreroApp();
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'TukarGo Motocarro',
-      debugShowCheckedModeBanner: false,
-      theme: buildTheme(),
-      home: const Scaffold(
-        body: Center(child: Text('TukarGo Motocarro', style: AppText.h1)),
-      ),
-    );
-  }
+/// App Motocarrero. Ejecutar: flutter run -t lib/main_motocarrero.dart
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final prefs = await SharedPreferences.getInstance();
+  final OrdersRepository orders = useApi
+      ? ApiOrdersRepository(apiUrl)
+      : MemoryOrdersRepository(seedDemo: true);
+  runApp(MotocarreroApp(
+    session: MotocarreroSession(prefs),
+    orders: orders,
+  ));
 }
