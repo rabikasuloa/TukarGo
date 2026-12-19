@@ -3,7 +3,14 @@
 Léelo completo antes de tocar código. Idioma del proyecto: **español** (UI, commits, docs, PRs); identificadores de código en inglés.
 
 ## Qué es
-App móvil de delivery y logística. Equipo de 3 personas, cada una con su IA. Estado: scaffold inicial (pedidos CRUD básico).
+Plataforma para pedir servicios de motocarro en Cartago (Valle del Cauca). Dos apps móviles sobre una misma base de Flutter:
+- **Cliente**: se elige rol al registrarse, *Usuario* o *Tienda*. Pide servicios y sigue su estado.
+- **Motocarrero**: recibe solicitudes, acepta y avanza los estados.
+
+Servicios: **Ferretería**, **Mueblería** y **Trasteo** (el trasteo lleva datos extra: inventario, pisos, ascensor, ayudantes, desarme, fecha y hora).
+
+Equipo: Kent, Rubel y Stiven, cada uno trabaja con su IA. Contexto del evento y plan en `docs/PLAN.md`.
+Estado: scaffold inicial (pedidos genéricos); se reemplaza por el modelo de solicitudes.
 
 ## Stack (no cambiarlo sin acuerdo del equipo)
 - **mobile/**: Flutter (Dart ≥ 3.5), Material 3, paquete `http`. Plataforma objetivo inicial: Android.
@@ -47,9 +54,12 @@ Antes de abrir PR deben pasar: `cargo fmt --check`, clippy sin warnings, `flutte
 5. No commitear secretos (`.env`, `.dev.vars`, keystores, tokens). Los secretos van en GitHub Secrets / `wrangler secret`.
 6. No agregar dependencias pesadas sin avisar; el Worker tiene límite de tamaño del binario wasm.
 7. Cambios pequeños y enfocados; un PR = un tema. No reformatear archivos ajenos.
-8. No hacer push directo a `main`; todo por PR con al menos una aprobación.
+8. Ramas cortas (`feat/...`), PR hacia `main` con CI en verde y merge rápido; no hace falta aprobación obligatoria durante la hackathon. No hacer push directo a `main`.
 9. Tests para lógica nueva (Rust: `#[cfg(test)]` en lógica pura; Flutter: `flutter_test`).
 10. Si algo del scaffold es ambiguo, pregunta al humano antes de inventar arquitectura.
+11. **La app no incluye funciones de IA** (ni chat, ni asistentes, ni estimadores). La IA se usa solo para desarrollar. El precio sugerido se calcula con reglas explícitas en el API.
+12. Aspecto profesional, sin rastros de generación automática: sin emojis en UI, código ni docs; sin íconos de destellos; textos en español colombiano natural; precios con formato `$85.000`; barrios y referencias reales de Cartago; comentarios de código escasos y solo cuando aclaran el porqué; nada de textos de ejemplo genéricos ("Lorem", "Item 1").
+13. Nunca subir llaves ni contraseñas: el repo será público a las 4:00 p. m.
 
 ## Limitaciones conocidas
 - Sin autenticación todavía (planeada: tokens + roles cliente/repartidor/admin).

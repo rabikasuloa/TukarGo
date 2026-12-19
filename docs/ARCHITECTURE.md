@@ -34,9 +34,5 @@ Base: `API_URL` (local `http://localhost:8787`). Todo en JSON UTF-8. Errores: `{
 ## Flujo de estados
 `pending → assigned → picked_up → delivered`; `cancelled` desde `pending` o `assigned`. (Hoy el API no valida transiciones; pendiente.)
 
-## Hoja de ruta sugerida
-1. Autenticación y roles (cliente / repartidor).
-2. Asignación de pedidos a repartidores.
-3. Ubicación y seguimiento en vivo (Durable Objects o polling).
-4. Notificaciones push.
-5. Firma de release y publicación en Play Store.
+## Evolución prevista
+El modelo genérico de pedidos (`orders`) se reemplaza por solicitudes de servicio (ferretería, mueblería, trasteo) con usuarios, tiendas y motocarros. Ver `docs/PLAN.md` para el modelo de datos, los estados y el cronograma. Kent publica el contrato v1 aquí.
