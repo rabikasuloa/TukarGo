@@ -71,6 +71,9 @@ y viaja dentro de la app. Ver `docs/CATALOGO.md`.
 
 ## Pendiente
 
+- Código de verificación del motocarrero: hoy se genera en el dispositivo y se muestra en pantalla (simulación). Falta un proveedor de SMS y rutas de verificación en el API.
+- Código de la tienda, código de salida y radio de 50 m del diseño web: faltan en el API y en Flutter.
+- Pago del saldo del motocarrero: hoy es simulado y se guarda en el dispositivo.
 - Autenticación real (hoy el cliente se identifica solo por su celular).
 - Reglas de precio en el servidor (hoy están en `mobile/lib/core/pricing.dart`).
 - Asignación de pedidos por cercanía y seguimiento en vivo.
