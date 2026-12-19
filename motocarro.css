@@ -1,0 +1,761 @@
+.driver-role-pill {
+  display: inline-block;
+  margin-top: 6px;
+  background: rgba(52, 211, 153, 0.2);
+  border: 1px solid rgba(52, 211, 153, 0.5);
+  color: #A7F3D0;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 99px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.driver-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px 12px;
+  background: var(--navy);
+  color: #FFFFFF;
+}
+
+.driver-id {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.driver-avatar-lg {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--orange);
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 14px;
+  display: grid;
+  place-items: center;
+}
+
+.driver-id strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.driver-id span {
+  display: block;
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.online-toggle {
+  border: none;
+  border-radius: 99px;
+  padding: 7px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.online-toggle.online {
+  background: var(--orange);
+  color: #FFFFFF;
+}
+
+.online-toggle.offline {
+  background: #334155;
+  color: #CBD5E1;
+}
+
+.online-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #FFFFFF;
+}
+
+.earnings-strip {
+  margin-top: 10px;
+  background: var(--surface);
+  border-radius: 18px;
+  padding: 12px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--border);
+}
+
+.earnings-strip > div:not(.earnings-divider) {
+  text-align: center;
+  flex: 1;
+}
+
+.earnings-strip span {
+  display: block;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.earnings-strip strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--navy);
+  margin-top: 2px;
+}
+
+.earnings-divider {
+  width: 1px;
+  height: 28px;
+  background: var(--border);
+}
+
+.requests-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.req-card {
+  background: var(--surface);
+  border-radius: 20px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow-card);
+  border: 1.5px solid var(--border);
+}
+
+.req-card.live-order {
+  border-color: var(--orange);
+  box-shadow: 0 8px 24px rgba(5, 150, 105, 0.16);
+}
+
+.req-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.req-pay {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--orange);
+}
+
+.req-weight-pill {
+  background: #EBF3FA;
+  color: var(--navy);
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 99px;
+}
+
+.req-route {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+}
+
+.req-point {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.dot-origin {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--navy);
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.dot-dest {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--orange);
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.req-items-box {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--bg);
+  font-size: 12px;
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.accept-btn {
+  margin-top: 12px;
+  width: 100%;
+  height: 48px;
+  border-radius: 14px;
+  border: none;
+  background: var(--orange);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: var(--shadow-cta);
+}
+
+.pin-verify-card {
+  margin-top: 14px;
+  background: #EFF6FF;
+  border: 1.5px solid #BFDBFE;
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.pin-verify-card label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.pin-input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.pin-input-row input {
+  width: 120px;
+  height: 48px;
+  border-radius: 12px;
+  border: 1.5px solid var(--navy);
+  text-align: center;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  outline: none;
+}
+
+.pin-input-row button {
+  flex: 1;
+  height: 48px;
+  border-radius: 12px;
+  border: none;
+  background: var(--orange);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.earnings-hero-card {
+  background: linear-gradient(135deg, #0F2942 0%, #1E4E79 100%);
+  color: #FFFFFF;
+  border-radius: 20px;
+  padding: 18px;
+}
+
+.earnings-hero-card span {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.earnings-hero-card strong {
+  display: block;
+  font-size: 28px;
+  font-weight: 800;
+  margin-top: 4px;
+  color: #34D399;
+}
+
+.earnings-hero-card p {
+  font-size: 12px;
+  opacity: 0.8;
+  margin-top: 6px;
+}
+
+/* Verificación SMS de identidad */
+.otp-info-box {
+  background: #ECFDF5;
+  border: 1.5px solid #A7F3D0;
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.otp-info-box strong {
+  font-size: 13.5px;
+  color: #065F46;
+}
+
+.otp-info-box p {
+  font-size: 12px;
+  color: #047857;
+  margin-top: 3px;
+  line-height: 1.35;
+}
+
+.sms-banner {
+  position: absolute;
+  top: 44px;
+  left: 14px;
+  right: 14px;
+  background: rgba(15, 41, 66, 0.96);
+  color: #FFFFFF;
+  border-radius: 16px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+  z-index: 60;
+  animation: fadeIn 0.25s ease;
+}
+
+.sms-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--orange);
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.sms-body strong {
+  display: block;
+  font-size: 11.5px;
+  color: #34D399;
+}
+
+.sms-body span {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-top: 1px;
+}
+
+/* Progreso de Deudas, Topes y Puntos de Pago */
+.debt-card {
+  margin-top: 12px;
+  background: var(--surface);
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+  border: 1.5px solid var(--border);
+}
+
+.debt-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.debt-label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.debt-amount {
+  display: block;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--navy);
+  margin-top: 2px;
+}
+
+.debt-status-pill {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: #ECFDF5;
+  color: #059669;
+}
+
+.debt-status-pill.warn {
+  background: #FEF3C7;
+  color: #B45309;
+}
+
+.debt-status-pill.blocked {
+  background: #FEF2F2;
+  color: #DC2626;
+}
+
+.debt-meter-block {
+  margin-top: 12px;
+}
+
+.debt-meter-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--text-main);
+  margin-bottom: 5px;
+}
+
+.debt-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: var(--orange);
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.debt-bar-fill.warn {
+  background: #F59E0B;
+}
+
+.debt-bar-fill.danger {
+  background: #DC2626;
+}
+
+.debt-bar-wrap {
+  position: relative;
+}
+
+.debt-mid-tick {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 2px;
+  background: #0F2942;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.debt-scale-labels {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.debt-scale-labels .mid-label {
+  position: absolute;
+  transform: translateX(-50%);
+  color: var(--navy);
+  font-weight: 800;
+}
+
+.debt-alert {
+  margin-top: 12px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: #FEF3C7;
+  border: 1px solid #FDE68A;
+  color: #92400E;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.debt-alert.blocked {
+  background: #FEF2F2;
+  border-color: #FECACA;
+  color: #B91C1C;
+}
+
+.debt-actions {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.pay-debt-btn {
+  height: 40px;
+  border-radius: 12px;
+  border: 1.5px solid var(--navy);
+  background: var(--surface);
+  color: var(--navy);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.pay-debt-btn.full {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #FFFFFF;
+}
+
+.pay-points-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pay-point-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.pay-point-item strong {
+  display: block;
+  font-size: 12.5px;
+  color: var(--navy);
+}
+
+.pay-point-item span {
+  display: block;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.point-dist {
+  font-size: 11px !important;
+  font-weight: 800;
+  color: var(--orange) !important;
+  background: var(--orange-soft);
+  padding: 4px 8px;
+  border-radius: 99px;
+  flex-shrink: 0;
+}
+
+.pay-modal-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  background: var(--bg);
+  padding: 4px;
+  border-radius: 12px;
+  margin: 12px 0;
+}
+
+.pay-modal-tab {
+  height: 36px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.pay-modal-tab.active {
+  background: var(--surface);
+  color: var(--navy);
+  font-weight: 800;
+  box-shadow: 0 2px 6px rgba(15, 41, 66, 0.08);
+}
+
+.convenio-box {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #ECFDF5;
+  border: 1px solid #A7F3D0;
+  font-size: 12px;
+  color: #065F46;
+}
+
+/* Tarjeta de Rangos (Nuevo / Verificado / Veterano) */
+.rank-hero-card {
+  background: linear-gradient(135deg, #0F2942 0%, #1E4E79 100%);
+  color: #FFFFFF;
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.rank-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.rank-eyebrow {
+  display: block;
+  font-size: 11px;
+  opacity: 0.8;
+  font-weight: 600;
+}
+
+.rank-title {
+  display: block;
+  font-size: 22px;
+  font-weight: 800;
+  color: #34D399;
+  margin-top: 2px;
+}
+
+.rank-badge {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 99px;
+  background: rgba(16, 185, 129, 0.2);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  color: #A7F3D0;
+}
+
+.rank-badge.no-cash {
+  background: rgba(245, 158, 11, 0.22);
+  border-color: rgba(251, 191, 36, 0.55);
+  color: #FDE68A;
+}
+
+.rank-stats-grid {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.rank-stat {
+  background: rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+  padding: 8px 10px;
+}
+
+.rank-stat span {
+  display: block;
+  font-size: 10.5px;
+  opacity: 0.78;
+}
+
+.rank-stat strong {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+.rank-switcher {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  background: rgba(0, 0, 0, 0.22);
+  padding: 4px;
+  border-radius: 12px;
+}
+
+.rank-btn {
+  height: 32px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: #CBD5E1;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rank-btn.active {
+  background: var(--orange);
+  color: #FFFFFF;
+  font-weight: 800;
+}
+
+.radar-map-container {
+  margin-top: 12px;
+  position: relative;
+}
+
+.radar-map-frame {
+  height: 515px;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1.5px solid #CBD5E1;
+  background: #E6ECF3;
+  position: relative;
+  box-shadow: var(--shadow-card);
+}
+
+.trip-floating-footer {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 16px;
+  padding: 10px 12px;
+  box-shadow: 0 10px 26px rgba(15, 41, 66, 0.22);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(4px);
+}
+
+.radar-map-frame svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.radar-status-bar {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  background: rgba(15, 41, 66, 0.92);
+  color: #FFFFFF;
+  border-radius: 14px;
+  padding: 9px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  backdrop-filter: blur(4px);
+}
+
+.sim-assign-pill {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--surface);
+  color: var(--navy);
+  border: 1.5px solid var(--navy);
+  border-radius: 99px;
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(15, 41, 66, 0.18);
+  white-space: nowrap;
+}
+
+.bottom-nav {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+
+
+
+

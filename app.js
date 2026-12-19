@@ -1193,8 +1193,13 @@ document.getElementById('confirmOrderBtn').addEventListener('click', () => {
 
   const deliveryAddr = document.getElementById('checkoutDropoffAddr').textContent.trim();
   const totalText = document.getElementById('invoiceTotal').textContent;
-
-  state.orders.unshift({
+  const { totalWeight, hasDelicate, subtotal } = getCartTotals();
+  const deliveryFee = calculateDeliveryFee(activeStore.distanceKm, totalWeight);
+  const driverBonus = calculateDriverBonus(activeStore.distanceKm, totalWeight);
+  const delicateFee = hasDelicate ? DELICATE_SURCHARGE : 0;
+  const payToDriver = deliveryFee + driverBonus + delicateFee + state.tipAmount;
+  const totalCollected = subtotal + payToDriver;
+  const newOrder = {
     id: `ord-${Date.now()}`,
     title: activeStore.name,
     detail: `${chosen.join(', ')} • Total ${totalText} (${state.paymentMethod})`,
@@ -1204,12 +1209,20 @@ document.getElementById('confirmOrderBtn').addEventListener('click', () => {
     dropoffAddress: deliveryAddr,
     step: 0,
     deliveryCode: generateDeliveryCode(),
+    weightKg: totalWeight,
+    delicate: hasDelicate,
+    payToDriver,
+    totalCollected,
+    paymentMethod: state.paymentMethod,
     driver: {
       name: 'Carlos Méndez',
       initials: 'CM',
       plate: 'Motocarro MTC-319 • 4.8 ★'
     }
-  });
+  };
+
+  state.orders.unshift(newOrder);
+  emitOrderToDriver(newOrder);
 
   renderOrders();
   switchTab('orders');
@@ -1237,7 +1250,7 @@ trasteoForm.addEventListener('submit', (e) => {
     </div>
   `);
 
-  state.orders.unshift({
+  const trasteoOrder = {
     id: `ord-${Date.now()}`,
     title: `Trasteo (${weight} kg)`,
     detail: desc,
@@ -1245,14 +1258,20 @@ trasteoForm.addEventListener('submit', (e) => {
     pickupAddress: pickup,
     dropoffLabel: 'Entrega',
     dropoffAddress: dropoff,
-    step: 1,
+    step: 0,
     deliveryCode: generateDeliveryCode(),
+    weightKg: weight,
+    delicate: false,
+    payToDriver: 27000 + (weight > 150 ? 8000 : 0),
+    paymentMethod: 'Efectivo contraentrega',
     driver: {
-      name: 'Andrés Gómez',
-      initials: 'AG',
-      plate: 'Motocarro MTC-510 • 4.9 ★'
+      name: 'Buscando motocarro...',
+      initials: 'TK',
+      plate: 'Enlazando conductor cercano'
     }
-  });
+  };
+  state.orders.unshift(trasteoOrder);
+  emitOrderToDriver(trasteoOrder);
   renderOrders();
 
   document.getElementById('goOrdersBtn').addEventListener('click', () => {
@@ -1525,6 +1544,50 @@ document.addEventListener('click', (e) => {
     btn.classList.contains('back-btn')
   ) {
     SoundFX.tap();
+  }
+});
+
+const clientSyncChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('tukargo_sync') : null;
+
+function emitOrderToDriver(order) {
+  const payload = { type: 'NEW_ORDER_FOR_DRIVER', order };
+  try {
+    const pending = JSON.parse(localStorage.getItem('tukargo_pending_orders') || '[]');
+    pending.unshift(order);
+    localStorage.setItem('tukargo_pending_orders', JSON.stringify(pending.slice(0, 10)));
+  } catch (_) {}
+  if (clientSyncChannel) clientSyncChannel.postMessage(payload);
+  localStorage.setItem('tukargo_new_order', JSON.stringify({ ...payload, ts: Date.now() }));
+}
+
+function handleDriverSyncUpdate(msg) {
+  if (!msg || msg.type !== 'ORDER_STEP_UPDATE') return;
+  const target = state.orders.find((o) => o.id === msg.orderId);
+  if (!target) return;
+  target.step = msg.step;
+  if (msg.driver) {
+    target.driver = {
+      name: msg.driver.name,
+      initials: msg.driver.initials,
+      plate: `Motocarro ${msg.driver.plate} • 4.9 ★`
+    };
+  }
+  if (msg.step === TRACKING_STEPS.length - 1) {
+    SoundFX.tukargo('¡TuKarGO! Tu pedido ha llegado');
+    showToast('🎉 ¡TuKarGO! Tu pedido ha llegado');
+  } else {
+    SoundFX.motocarro();
+    showToast('Motocarro actualizó tu pedido');
+  }
+  renderOrders();
+}
+
+if (clientSyncChannel) {
+  clientSyncChannel.onmessage = (e) => handleDriverSyncUpdate(e.data);
+}
+window.addEventListener('storage', (e) => {
+  if (e.key === 'tukargo_last_event' && e.newValue) {
+    try { handleDriverSyncUpdate(JSON.parse(e.newValue)); } catch (_) {}
   }
 });
 
