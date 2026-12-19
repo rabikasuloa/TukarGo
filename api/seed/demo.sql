@@ -34,3 +34,6 @@ VALUES
   'Av. Bolívar # 15-10, Cartago', 'Calle 16 # 2-25, Centro', 30, '', 'Nequi',
   0, 520000, 25340, 0, 545340, 'published',
   strftime('%Y-%m-%dT%H:%M:%fZ','now','-2 minutes'), strftime('%Y-%m-%dT%H:%M:%fZ','now','-2 minutes'));
+
+-- Código de entrega fijo para la demostración (el mismo de docs/ESCENARIO_DEMO.md).
+UPDATE orders SET delivery_code = '4829' WHERE user_id LIKE '310555%';

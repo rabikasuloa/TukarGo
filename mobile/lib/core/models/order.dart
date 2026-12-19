@@ -125,6 +125,17 @@ class Order {
 
   String get title => storeName ?? 'Trasteo';
 
+  bool get isCash => paymentMethod.toLowerCase().contains('efectivo');
+
+  /// Lo que gana el motocarrero: todo menos el valor de los productos.
+  int get driverPay => total - subtotal;
+
+  /// Lo que cobra al cliente en la puerta (solo si paga en efectivo).
+  int get cashToCollect => isCash ? total : 0;
+
+  /// Lo que debe girar a la tienda por los productos que cobró en efectivo.
+  int get owedToStore => isCash ? subtotal : 0;
+
   String get summary {
     if (items.isEmpty) return description;
     return items.map((i) => '${i.qty} x ${i.name}').join(', ');
