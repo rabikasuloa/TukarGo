@@ -8,6 +8,5 @@ command = "cargo install -q worker-build && worker-build --release"
 [[d1_databases]]
 binding = "DB"
 database_name = "tukargo"
-# Reemplaza por el ID real tras ejecutar: npx wrangler d1 create tukargo
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "7dbce84f-e65b-4cc0-8520-3e334fd8f213"
 migrations_dir = "migrations"
