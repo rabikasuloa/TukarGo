@@ -50,6 +50,7 @@ Solo para construir: generación de código y revisión (Flutter, Rust, SQL y CI
 ```
 api/      Worker en Rust + migraciones D1
 mobile/   Flutter: app Cliente y app Motocarrero sobre un núcleo común (lib/core)
+prototipos/  Maquetas HTML de diseño, solo como referencia
 docs/     Plan, arquitectura y contrato del API, catálogo y demostración
 .github/  CI, build de APK y deploy del Worker
 ```

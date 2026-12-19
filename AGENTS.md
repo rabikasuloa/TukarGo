@@ -29,7 +29,7 @@ mobile/tool/                prepare_android.sh genera android/ (no se versiona)
 docs/                       ARCHITECTURE, PLAN, CATALOGO, DEMO
 ```
 `mobile/android` e `ios` NO están versionadas: ejecute `mobile/tool/prepare_android.sh cliente` (o `motocarrero`).
-El prototipo web (`index.html`, `app.js`, `styles.css`, `assets/`) quedó como referencia visual; la app real es Flutter.
+Las maquetas HTML están en `prototipos/` como referencia visual; la app real es Flutter.
 
 ## Comandos
 ```bash
