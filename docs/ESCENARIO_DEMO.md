@@ -7,7 +7,7 @@ sustitúyanlos por los negocios y barrios reales que consigan (ver `docs/CATALOG
 | App | Quién | Datos |
 |---|---|---|
 | Cliente | Carlos Pérez, remodela un baño | Celular 3105550101, Calle 12 # 5-30, Alfonso López |
-| Tienda | Ferretería El Constructor | Cra 5 # 12-40, Centro. Catálogo: cemento, varilla, pintura |
+| Tienda (PortalEmpresas, web) | Ferretería El Constructor | Cra 5 # 12-40, Centro. Catálogo: cemento, varilla, pintura |
 | Motocarrero | Jhonatan Ruiz | Placa MTC-482 |
 
 ## El pedido
@@ -40,10 +40,19 @@ Un solo narrador habla. Los otros dos tocan su celular cuando el narrador dice l
 | 0:00 a 0:25 | El problema: Carlos necesita 238 kg de materiales y hoy depende de llamadas | diapositiva | "Carlos tiene un problema" |
 | 0:25 a 0:45 | La ferretería ya tiene su catálogo publicado | Tienda | "La ferretería publica lo que vende" |
 | 0:45 a 1:25 | Carlos elige productos, ve el medidor de capacidad y paga anticipado | Cliente | "Carlos arma su pedido" |
-| 1:25 a 1:45 | La tienda recibe el pedido y lo prepara | Tienda | "La tienda lo recibe" |
-| 1:45 a 2:25 | Jhonatan ve la solicitud, la acepta y recoge; Carlos ve el cambio de estado | Motocarrero y Cliente | "Un motocarrero lo toma" |
-| 2:25 a 2:45 | Entrega con código de 4 dígitos y fotos; el pedido se cierra en las tres | Las tres | "Se entrega con código" |
+| 1:25 a 1:45 | El portal de la tienda muestra el pedido y su código de salida | Tienda | "La tienda lo recibe" |
+| 1:45 a 2:25 | Jhonatan acepta, llega a la tienda, ingresa el código de la tienda y el de salida; recién ahí ve la dirección de entrega | Motocarrero y Cliente | "Un motocarrero lo toma" |
+| 2:25 a 2:45 | Llega a menos de 50 m del cliente y entrega con el código de 4 dígitos que tiene Carlos; el pedido se cierra en las tres | Las tres | "Se entrega con código" |
 | 2:45 a 3:00 | Cierre: seguridad, pagos y siguiente paso | diapositiva | |
+
+## Códigos que ya trae el diseño
+1. **Código de la tienda** (cambia cada día): prueba que el motocarrero llegó al negocio.
+2. **Código de salida** (uno por pedido): lo da la tienda al entregar la carga y desbloquea la dirección de entrega.
+3. **Código del cliente** (4 dígitos): solo se cierra la entrega si el motocarrero lo recibe.
+4. **Radio de 50 m:** los códigos solo se pueden ingresar cerca del punto.
+
+Este diseño es la respuesta a "cómo evitan que se roben la carga": el motocarrero no conoce el destino hasta
+que retira la carga y el pedido no termina sin el código del cliente.
 
 ## Cómo mostrarlo
 - **Tres celulares reflejados en un portátil**, uno por app, en tres ventanas lado a lado en el
