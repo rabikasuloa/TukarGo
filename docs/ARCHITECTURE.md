@@ -1,38 +1,74 @@
 # Arquitectura de TukarGo
 
 ```
-┌──────────────┐   HTTPS/JSON   ┌────────────────────────┐   SQL   ┌────────┐
-│ App Flutter  │ ─────────────▶ │ Worker Rust (wasm)     │ ──────▶ │  D1    │
-│ (Android)    │ ◀───────────── │ Cloudflare edge        │ ◀────── │ SQLite │
-└──────────────┘                └────────────────────────┘         └────────┘
-        ▲                                   ▲
-        └──── GitHub Actions: build APK ────┴──── deploy (wrangler) ────
+┌─────────────────┐                  ┌────────────────────────┐   SQL   ┌────────┐
+│ App Cliente     │   HTTPS / JSON   │ Worker Rust (wasm)     │ ──────▶ │  D1    │
+│ App Motocarrero │ ───────────────▶ │ Cloudflare             │ ◀────── │ SQLite │
+│ (Flutter)       │ ◀─────────────── └────────────────────────┘         └────────┘
+└─────────────────┘
 ```
 
-## Contrato del API (v0)
-Base: `API_URL` (local `http://localhost:8787`). Todo en JSON UTF-8. Errores: `{"error": "..."}`.
+Una sola base de código Flutter (`mobile/`) con dos puntos de entrada:
+`lib/main_cliente.dart` y `lib/main_motocarrero.dart`. Lo común vive en `lib/core/`
+(modelos, tema, precios, repositorios) y lo propio de cada app en `lib/cliente/` y
+`lib/motocarrero/`.
+
+## Contrato del API v1 (propuesto por el cliente; Kent confirma o ajusta)
+
+Todo en JSON UTF-8, claves en `snake_case`. Errores: `{"error": "mensaje"}` con el
+código HTTP que corresponda. Los modelos Dart equivalentes están en
+`mobile/lib/core/models/order.dart` y no deben divergir de esta tabla.
 
 ### Order
+
 | Campo | Tipo | Notas |
 |---|---|---|
-| `id` | string (UUID v4) | generado por el servidor |
-| `pickup_address` | string | obligatorio |
-| `dropoff_address` | string | obligatorio |
-| `description` | string | opcional, default `""` |
-| `status` | enum | `pending`, `assigned`, `picked_up`, `delivered`, `cancelled` |
-| `created_at`, `updated_at` | string ISO-8601 UTC | |
+| `id` | string | lo asigna el servidor (el cliente envía `""`) |
+| `user_id` | string | dígitos del celular del cliente |
+| `customer_name`, `customer_phone` | string | para que el motocarrero sepa a quién llamar |
+| `kind` | enum | `hardware`, `furniture`, `move` |
+| `store_name` | string \| null | null en `move` |
+| `items` | `OrderItem[]` | vacío en `move` |
+| `pickup_address`, `dropoff_address` | string | |
+| `weight_kg` | number | máximo 550 |
+| `description` | string | texto libre (en `move` es lo que se lleva) |
+| `payment_method` | string | `Efectivo contraentrega`, `Nequi`, `Daviplata`, `Tarjeta` |
+| `tip`, `subtotal`, `delivery_fee`, `handling_fee`, `total` | integer | pesos COP, sin decimales |
+| `status` | enum | ver abajo |
+| `driver` | `{name, plate}` \| null | se llena al aceptar |
+| `created_at` | string ISO-8601 UTC | |
+
+`OrderItem`: `{product_id, name, qty, weight_kg, unit_price}`.
+
+### Estados
+
+`published → accepted → picking_up → in_transit → delivered`, o `cancelled`
+(el cliente puede cancelar mientras esté `published`).
 
 ### Rutas
-| Método | Ruta | Body | Respuesta |
+
+| Método | Ruta | Cuerpo | Respuesta |
 |---|---|---|---|
-| GET | `/health` | — | `{"ok":true}` |
-| GET | `/orders` | — | `Order[]` (máx. 100, más recientes primero) |
-| POST | `/orders` | `{pickup_address, dropoff_address, description?}` | `201 Order` |
-| GET | `/orders/:id` | — | `Order` o `404` |
-| PATCH | `/orders/:id/status` | `{status}` | `Order`, `400` si estado inválido, `404` |
+| GET | `/health` | | `{"ok":true}` |
+| POST | `/orders` | `Order` (sin `id`) | `201 Order` |
+| GET | `/orders?user_id=X` | | `Order[]` del cliente, recientes primero |
+| GET | `/orders?status=published` | | `Order[]` disponibles para el motocarrero |
+| GET | `/orders/:id` | | `Order` o `404` |
+| PATCH | `/orders/:id/status` | `{status, driver?}` | `Order` |
 
-## Flujo de estados
-`pending → assigned → picked_up → delivered`; `cancelled` desde `pending` o `assigned`. (Hoy el API no valida transiciones; pendiente.)
+El servidor debe validar: `weight_kg <= 550`, transiciones de estado en orden y que
+`total = subtotal + delivery_fee + handling_fee + tip`.
 
-## Evolución prevista
-El modelo genérico de pedidos (`orders`) se reemplaza por solicitudes de servicio (ferretería, mueblería, trasteo) con usuarios, tiendas y motocarros. Ver `docs/PLAN.md` para el modelo de datos, los estados y el cronograma. Kent publica el contrato v1 aquí.
+La app Cliente consulta `GET /orders?user_id=` cada 5 segundos (no hay push ni
+websockets en esta versión).
+
+## Datos
+
+El catálogo (tiendas y productos) no está en la base: es `mobile/assets/data/catalog.json`
+y viaja dentro de la app. Ver `docs/CATALOGO.md`.
+
+## Pendiente
+
+- Autenticación real (hoy el cliente se identifica solo por su celular).
+- Reglas de precio en el servidor (hoy están en `mobile/lib/core/pricing.dart`).
+- Asignación de pedidos por cercanía y seguimiento en vivo.

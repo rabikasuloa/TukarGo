@@ -10,7 +10,7 @@ Personas concretas: el dueño de una ferretería del centro que despacha cemento
 Alternativas a nombrar y descartar: grupo de WhatsApp, central telefónica, paraderos físicos.
 
 ## Alcance de hoy
-- **App Cliente** (rol Usuario o Tienda): registro, crear solicitud, precio sugerido, seguimiento, calificación.
+- **App Cliente** (rol Usuario): registro, pedido a tienda o trasteo (peso, qué lleva y descripción), seguimiento.
 - **App Motocarrero**: disponible/no disponible, bandeja de solicitudes según capacidad, aceptar, avanzar estados, historial.
 - Una sola base Flutter con dos puntos de entrada (`main_cliente.dart`, `main_motocarrero.dart`); el CI genera dos APK.
 - Sin IA en la app. El precio sugerido sale de reglas: base por servicio + distancia por zona + carga + extras (pisos sin ascensor, ayudantes, desarme).
@@ -24,7 +24,7 @@ Alternativas a nombrar y descartar: grupo de WhatsApp, central telefónica, para
 | Trasteo | Tipo de inmueble, inventario con cantidades, pisos y ascensor en origen y destino, ayudantes, desarme, fotos, fecha y hora |
 
 ## Modelo de datos mínimo (D1)
-- `usuarios(id, rol, nombre, celular, barrio)`; rol: `usuario`, `tienda`, `motocarrero`.
+- `usuarios(id, rol, nombre, celular, barrio)`; rol: `usuario`, `motocarrero`.
 - `motocarros(id, usuario_id, placa, carroceria, capacidad_kg, largo_m, disponible)`.
 - `solicitudes(id, solicitante_id, servicio, origen, destino, detalle_json, precio_sugerido, precio_final, estado, motocarrero_id, programada_para)`.
 - Fotos en R2.

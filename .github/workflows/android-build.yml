@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       api_url:
-        description: "URL del API en producción"
+        description: "URL del API en producción (opcional)"
         required: false
   push:
     tags: ["v*"]
@@ -12,6 +12,10 @@ on:
 jobs:
   apk:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [cliente, motocarrero]
     defaults:
       run:
         working-directory: mobile
@@ -25,18 +29,14 @@ jobs:
         with:
           channel: stable
           cache: true
-      # El repo guarda solo el código Dart; las carpetas de plataforma se generan aquí.
-      - name: Generar plataforma Android si falta
-        run: |
-          if [ ! -d android ]; then
-            flutter create --org com.tukargo --project-name tukargo --platforms=android .
-          fi
+      - name: Preparar Android (${{ matrix.app }})
+        run: tool/prepare_android.sh ${{ matrix.app }}
       - run: flutter pub get
       - name: Build APK release
         run: |
           API_URL="${{ github.event.inputs.api_url || vars.API_URL }}"
-          flutter build apk --release ${API_URL:+--dart-define=API_URL=$API_URL}
+          flutter build apk --release -t lib/main_${{ matrix.app }}.dart ${API_URL:+--dart-define=API_URL=$API_URL} --dart-define=DEMO_CONTROLS=${{ vars.DEMO_CONTROLS || 'true' }}
       - uses: actions/upload-artifact@v4
         with:
-          name: tukargo-apk
+          name: tukargo-${{ matrix.app }}-apk
           path: mobile/build/app/outputs/flutter-apk/app-release.apk
