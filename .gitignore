@@ -1,0 +1,25 @@
+# Rust / Worker
+api/target/
+api/build/
+api/.wrangler/
+api/node_modules/
+api/Cargo.lock.bak
+
+# Flutter
+mobile/.dart_tool/
+mobile/.flutter-plugins*
+mobile/.packages
+mobile/build/
+mobile/.pub-cache/
+mobile/.idea/
+mobile/*.iml
+mobile/android/local.properties
+mobile/android/.gradle/
+mobile/android/key.properties
+*.jks
+*.keystore
+
+# Varios
+.DS_Store
+.env
+.dev.vars
