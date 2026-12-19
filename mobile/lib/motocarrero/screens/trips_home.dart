@@ -7,6 +7,7 @@ import '../../core/format.dart';
 import '../../core/models/order.dart';
 import '../../core/theme.dart';
 import '../state/driver_feed.dart';
+import '../state/driver_rules.dart';
 import '../state/driver_session.dart';
 import '../widgets/trip_widgets.dart';
 
