@@ -557,6 +557,14 @@ const MOTOCARRO_POSITIONS = [
 ];
 
 const state = {
+  user: {
+    name: 'Don Carlos',
+    docType: 'C.C.',
+    docNum: '1.112.456.789',
+    phone: '312 456 7890',
+    email: 'carlos@tukargo.co',
+    city: 'Cartago'
+  },
   userAddress: 'Calle 10 # 4-15, Barrio El Ciprés, Cartago',
   category: 'ferreteria',
   paymentMethod: 'Efectivo contraentrega',
@@ -614,6 +622,20 @@ function syncAddressLabels() {
   const short = state.userAddress.split(',').slice(0, 2).join(', ');
   locValue.textContent = `${short} ▾`;
   if (profileAddressLabel) profileAddressLabel.textContent = state.userAddress;
+
+  const initials = state.user.name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase() || '')
+    .join('');
+
+  document.getElementById('profileAvatar').textContent = initials || 'TK';
+  document.getElementById('profileName').textContent = state.user.name;
+  document.getElementById('profileCity').textContent = `${state.user.city}, Colombia`;
+  document.getElementById('profileDocLabel').textContent = `${state.user.docType} ${state.user.docNum}`;
+  document.getElementById('profilePhoneLabel').textContent = state.user.phone;
+  document.getElementById('profileEmailLabel').textContent = state.user.email;
 }
 
 function calculateDeliveryFee(distanceKm, totalWeight) {
@@ -1191,6 +1213,233 @@ navItems.forEach((btn) =>
 searchInput.addEventListener('input', (e) => renderSearch(e.target.value));
 modalBackdrop.addEventListener('click', (e) => {
   if (e.target === modalBackdrop) closeSheet();
+});
+
+const authScreen = document.getElementById('authScreen');
+const mainAppShell = document.getElementById('mainAppShell');
+const tabLoginBtn = document.getElementById('tabLoginBtn');
+const tabRegisterBtn = document.getElementById('tabRegisterBtn');
+const loginForm = document.getElementById('loginForm');
+const registerForm = document.getElementById('registerForm');
+
+function enterApp() {
+  syncAddressLabels();
+  authScreen.classList.add('hidden');
+  mainAppShell.classList.remove('hidden');
+  switchTab('home');
+}
+
+tabLoginBtn.addEventListener('click', () => {
+  tabLoginBtn.classList.add('active');
+  tabRegisterBtn.classList.remove('active');
+  loginForm.classList.remove('hidden');
+  registerForm.classList.add('hidden');
+});
+
+tabRegisterBtn.addEventListener('click', () => {
+  tabRegisterBtn.classList.add('active');
+  tabLoginBtn.classList.remove('active');
+  registerForm.classList.remove('hidden');
+  loginForm.classList.add('hidden');
+});
+
+loginForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  enterApp();
+});
+
+document.getElementById('quickDemoBtn').addEventListener('click', enterApp);
+
+registerForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const pass = document.getElementById('regPass').value;
+  const passConfirm = document.getElementById('regPassConfirm').value;
+  if (pass !== passConfirm) {
+    openSheet(`
+      <div style="text-align:center;padding:8px 0;">
+        <h3 style="font-size:17px;font-weight:800;color:#DC2626;">Las contraseñas no coinciden</h3>
+        <p style="font-size:13px;color:#6B7280;margin-top:6px;">Verifica que ambas contraseñas sean iguales para crear tu cuenta en TuKarGO.</p>
+        <button class="cta-btn" id="closePassErr" style="margin-top:14px;">Corregir</button>
+      </div>
+    `);
+    document.getElementById('closePassErr').addEventListener('click', closeSheet);
+    return;
+  }
+
+  const city = document.getElementById('regCity').value;
+  const addr = document.getElementById('regAddress').value.trim();
+  state.user = {
+    name: document.getElementById('regName').value.trim(),
+    docType: document.getElementById('regDocType').value,
+    docNum: document.getElementById('regDocNum').value.trim(),
+    phone: document.getElementById('regPhone').value.trim(),
+    email: document.getElementById('regEmail').value.trim(),
+    city
+  };
+  state.userAddress = `${addr}, ${city}`;
+  enterApp();
+});
+
+document.getElementById('logoutBtn').addEventListener('click', () => {
+  SoundFX.tap();
+  mainAppShell.classList.add('hidden');
+  authScreen.classList.remove('hidden');
+});
+
+/* ===== MOTOR DE SONIDOS (Web Audio API) E INTERACCIONES ===== */
+const SoundFX = (() => {
+  let ctx = null;
+  let enabled = true;
+
+  function getCtx() {
+    if (!ctx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) ctx = new AudioCtx();
+    }
+    if (ctx && ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  }
+
+  function tone(freq, duration, type = 'sine', gainVal = 0.08, delay = 0) {
+    if (!enabled) return;
+    const c = getCtx();
+    if (!c) return;
+    const osc = c.createOscillator();
+    const gain = c.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, c.currentTime + delay);
+    gain.gain.setValueAtTime(gainVal, c.currentTime + delay);
+    gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + delay + duration);
+    osc.connect(gain);
+    gain.connect(c.destination);
+    osc.start(c.currentTime + delay);
+    osc.stop(c.currentTime + delay + duration);
+  }
+
+  return {
+    toggle() {
+      enabled = !enabled;
+      if (enabled) this.tap();
+      return enabled;
+    },
+    isEnabled: () => enabled,
+    tap: () => tone(520, 0.055, 'sine', 0.06),
+    add: () => {
+      tone(587, 0.06, 'triangle', 0.08, 0);
+      tone(880, 0.09, 'triangle', 0.08, 0.045);
+    },
+    remove: () => tone(360, 0.07, 'sine', 0.07),
+    success: () => {
+      tone(523.25, 0.09, 'triangle', 0.09, 0);
+      tone(659.25, 0.09, 'triangle', 0.09, 0.08);
+      tone(783.99, 0.18, 'triangle', 0.1, 0.16);
+    },
+    motocarro: () => {
+      tone(440, 0.08, 'sawtooth', 0.04, 0);
+      tone(554.37, 0.1, 'sawtooth', 0.04, 0.11);
+    },
+    error: () => {
+      tone(220, 0.12, 'square', 0.05, 0);
+      tone(175, 0.15, 'square', 0.05, 0.11);
+    }
+  };
+})();
+
+let toastTimer = null;
+function showToast(msg) {
+  const pill = document.getElementById('toastPill');
+  if (!pill) return;
+  pill.textContent = msg;
+  pill.classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => pill.classList.add('hidden'), 2200);
+}
+
+function pulseCartBar() {
+  const bar = document.getElementById('cartBar');
+  if (!bar) return;
+  bar.classList.remove('pop-anim');
+  void bar.offsetWidth;
+  bar.classList.add('pop-anim');
+}
+
+document.getElementById('soundToggleBtn').addEventListener('click', () => {
+  const on = SoundFX.toggle();
+  document.getElementById('soundIcon').textContent = on ? '🔊' : '🔇';
+  showToast(on ? 'Sonidos activados' : 'Sonidos silenciados');
+});
+
+document.getElementById('notifBtn').addEventListener('click', () => {
+  SoundFX.tap();
+  document.getElementById('notifDot').classList.add('hidden');
+  openSheet(`
+    <h3 style="font-size:17px;font-weight:800;color:#0F2942;">Notificaciones</h3>
+    <div style="margin-top:12px;display:flex;flex-direction:column;gap:10px;">
+      <div style="padding:10px 12px;border-radius:12px;background:#ECFDF5;border:1px solid #A7F3D0;">
+        <strong style="font-size:13px;color:#065F46;">Motocarro MTC-482 en camino</strong>
+        <p style="font-size:12px;color:#047857;margin-top:2px;">Jhonatan Ruiz está recogiendo tu pedido en Ferretería El Constructor.</p>
+      </div>
+      <div style="padding:10px 12px;border-radius:12px;background:#F7F8FA;">
+        <strong style="font-size:13px;color:#0F2942;">Bienvenido a TuKarGO</strong>
+        <p style="font-size:12px;color:#6B7280;margin-top:2px;">Envíos hasta 550 kg en Cartago y el Norte del Valle.</p>
+      </div>
+    </div>
+    <button class="cta-btn" id="closeNotifSheet" style="margin-top:14px;height:46px;">Cerrar</button>
+  `);
+  document.getElementById('closeNotifSheet').addEventListener('click', () => {
+    SoundFX.tap();
+    closeSheet();
+  });
+});
+
+document.getElementById('locationBtn').addEventListener('click', () => {
+  SoundFX.tap();
+  openSheet(`
+    <h3 style="font-size:17px;font-weight:800;color:#0F2942;">Cambiar dirección de entrega</h3>
+    <div class="input-box" style="margin-top:12px;">
+      <input type="text" id="quickAddrInput" value="${state.userAddress}" placeholder="Escribe tu dirección..." />
+    </div>
+    <button class="cta-btn" id="saveQuickAddrBtn" style="margin-top:14px;height:48px;">Guardar dirección</button>
+  `);
+  document.getElementById('saveQuickAddrBtn').addEventListener('click', () => {
+    const val = document.getElementById('quickAddrInput').value.trim();
+    if (val) {
+      state.userAddress = val;
+      syncAddressLabels();
+      SoundFX.success();
+      showToast('Dirección actualizada');
+    }
+    closeSheet();
+  });
+});
+
+// Hook global de sonidos e interacciones en clics dinámicos
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  if (btn.classList.contains('plus')) {
+    SoundFX.add();
+    pulseCartBar();
+  } else if (btn.classList.contains('minus')) {
+    SoundFX.remove();
+  } else if (btn.matches('[data-advance]')) {
+    SoundFX.motocarro();
+    showToast('Motocarro avanzó en la ruta');
+  } else if (
+    btn.id === 'confirmOrderBtn' ||
+    btn.id === 'quickDemoBtn'
+  ) {
+    SoundFX.success();
+  } else if (
+    btn.classList.contains('cat-chip') ||
+    btn.classList.contains('nav-item') ||
+    btn.classList.contains('pay-opt') ||
+    btn.classList.contains('tip-opt') ||
+    btn.classList.contains('auth-tab') ||
+    btn.classList.contains('back-btn')
+  ) {
+    SoundFX.tap();
+  }
 });
 
 syncAddressLabels();

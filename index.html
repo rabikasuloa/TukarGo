@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>CargaYa — App Clientes</title>
+  <title>TuKarGO — App Clientes</title>
+  <link rel="icon" type="image/jpeg" href="assets/tukargo-logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -18,9 +19,114 @@
         <div class="status-icons">
           <span>5G</span>
           <span class="battery-pill"><span class="battery-level"></span></span>
-        </div>
-      </div>
+    </div>
+    </div>
 
+      <!-- PANTALLA DE INGRESO / REGISTRO TuKarGO -->
+      <section class="auth-screen" id="authScreen">
+        <div class="auth-hero">
+          <img src="assets/tukargo-logo.jpg" alt="TuKarGO Motocarros" class="brand-logo-img" />
+          <p style="margin-top:8px;">Ferreterías, materiales y trasteos en motocarro al instante.</p>
+    </div>
+
+        <div class="auth-card">
+          <div class="auth-tabs" role="tablist">
+            <button type="button" class="auth-tab active" id="tabLoginBtn">Ingresar</button>
+            <button type="button" class="auth-tab" id="tabRegisterBtn">Registrarme</button>
+    </div>
+
+          <!-- Formulario Ingresar -->
+          <form id="loginForm" class="auth-form">
+            <div class="input-group">
+              <label for="loginId">Celular o correo electrónico</label>
+              <div class="input-box">
+                <input type="text" id="loginId" placeholder="Ej. 312 456 7890 o correo@ejemplo.com" required />
+    </div>
+    </div>
+
+            <div class="input-group" style="margin-top:12px;">
+              <label for="loginPass">Contraseña</label>
+              <div class="input-box">
+                <input type="password" id="loginPass" placeholder="••••••••" required />
+    </div>
+    </div>
+
+            <button type="submit" class="cta-btn" style="margin-top:18px;">
+              <span>Ingresar a TuKarGO</span>
+            </button>
+            <button type="button" class="link-btn" id="quickDemoBtn" style="margin-top:12px;width:100%;text-align:center;">
+              Entrar rápido como usuario demo (Don Carlos)
+            </button>
+          </form>
+
+          <!-- Formulario Registrar -->
+          <form id="registerForm" class="auth-form hidden">
+            <div class="input-group">
+              <label for="regName">Nombre completo</label>
+              <div class="input-box"><input type="text" id="regName" placeholder="Ej. Carlos Andrés Pérez" required /></div>
+    </div>
+
+            <div class="auth-row-2">
+              <div class="input-group">
+                <label for="regDocType">Tipo doc.</label>
+                <select id="regDocType" class="city-select" style="height:46px;">
+                  <option value="C.C.">C.C.</option>
+                  <option value="C.E.">C.E.</option>
+                  <option value="NIT">NIT</option>
+                </select>
+    </div>
+              <div class="input-group">
+                <label for="regDocNum">Número de documento</label>
+                <div class="input-box"><input type="text" id="regDocNum" placeholder="1.112.456.789" required /></div>
+    </div>
+    </div>
+
+            <div class="input-group" style="margin-top:10px;">
+              <label for="regPhone">Celular / WhatsApp</label>
+              <div class="input-box"><input type="tel" id="regPhone" placeholder="Ej. 312 456 7890" required /></div>
+    </div>
+
+            <div class="input-group" style="margin-top:10px;">
+              <label for="regEmail">Correo electrónico</label>
+              <div class="input-box"><input type="email" id="regEmail" placeholder="carlos@correo.com" required /></div>
+    </div>
+
+            <div class="input-group" style="margin-top:10px;">
+              <label for="regCity">Ciudad</label>
+              <select id="regCity" class="city-select" style="height:46px;">
+                <option value="Cartago">Cartago</option>
+                <option value="Ansermanuevo">Ansermanuevo</option>
+                <option value="Obando">Obando</option>
+                <option value="Pereira">Pereira</option>
+                <option value="Armenia">Armenia</option>
+              </select>
+    </div>
+
+            <div class="input-group" style="margin-top:10px;">
+              <label for="regAddress">Dirección predeterminada de entrega</label>
+              <div class="input-box"><input type="text" id="regAddress" placeholder="Ej. Calle 10 # 4-15, Barrio El Ciprés" required /></div>
+    </div>
+
+            <div class="auth-row-2" style="margin-top:10px;">
+              <div class="input-group">
+                <label for="regPass">Contraseña</label>
+                <div class="input-box"><input type="password" id="regPass" placeholder="Mín. 6 caract." minlength="4" required /></div>
+    </div>
+              <div class="input-group">
+                <label for="regPassConfirm">Confirmar</label>
+                <div class="input-box"><input type="password" id="regPassConfirm" placeholder="Repite clave" minlength="4" required /></div>
+    </div>
+    </div>
+
+            <button type="submit" class="cta-btn" style="margin-top:16px;">
+              <span>Crear cuenta en TuKarGO</span>
+            </button>
+          </form>
+    </div>
+      </section>
+
+      <!-- APP PRINCIPAL (se muestra tras ingresar o registrarse) -->
+      <div class="app-shell hidden" id="mainAppShell">
       <!-- Header Superior -->
       <header class="app-header">
         <button class="location-btn" id="locationBtn" type="button">
@@ -36,13 +142,18 @@
           </span>
         </button>
 
-        <button class="notif-btn" id="notifBtn" type="button" aria-label="Notificaciones">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
-            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
-          </svg>
-          <span class="notif-dot" id="notifDot"></span>
-        </button>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button class="notif-btn" id="soundToggleBtn" type="button" aria-label="Sonidos" title="Activar o silenciar sonidos">
+            <span id="soundIcon" style="font-size:15px;">🔊</span>
+          </button>
+          <button class="notif-btn" id="notifBtn" type="button" aria-label="Notificaciones">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+              <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+            </svg>
+            <span class="notif-dot" id="notifDot"></span>
+          </button>
+        </div>
       </header>
 
       <!-- Contenido Principal Scrollable -->
@@ -106,7 +217,7 @@
               </span>
               <span class="cat-label">Trasteo</span>
             </button>
-          </div>
+    </div>
 
           <!-- 3. Área de Contenido Dinámico -->
           <div id="dynamicContent">
@@ -115,9 +226,9 @@
               <div class="section-header">
                 <h2 id="sectionTitle">Ferreterías cerca de ti</h2>
                 <span class="section-count" id="sectionCount">3 disponibles</span>
-              </div>
+    </div>
               <div class="cards-list" id="storesList"></div>
-            </div>
+    </div>
 
             <!-- Ventana de Trasteo -->
             <div id="trasteoView" class="hidden">
@@ -125,7 +236,7 @@
                 <div class="trasteo-header">
                   <h2>¿Qué vamos a llevar hoy?</h2>
                   <p>Conectamos tu trasteo o carga con un motocarro disponible en Cartago.</p>
-                </div>
+    </div>
 
                 <form id="trasteoForm" class="trasteo-form">
                   <div class="input-group">
@@ -141,12 +252,12 @@
                         </svg>
                       </span>
                       <input type="text" id="pickupInput" placeholder="Ej. Calle 10 # 5-24, Barrio El Centro" required />
-                    </div>
-                  </div>
+    </div>
+    </div>
 
                   <div class="route-connector" aria-hidden="true">
                     <span></span><span></span><span></span>
-                  </div>
+    </div>
 
                   <div class="input-group">
                     <label for="dropoffInput">Dirección de entrega</label>
@@ -158,8 +269,8 @@
                         </svg>
                       </span>
                       <input type="text" id="dropoffInput" placeholder="Ej. Carrera 4 # 18-10, Zaragoza" required />
-                    </div>
-                  </div>
+    </div>
+    </div>
 
                   <div class="input-group" style="margin-top:12px;">
                     <label for="trasteoWeight">Peso aproximado (kg) — Máx. 550 kg</label>
@@ -172,13 +283,13 @@
                         </svg>
                       </span>
                       <input type="number" id="trasteoWeight" min="1" max="550" placeholder="Ej. 180" required />
-                    </div>
-                  </div>
+    </div>
+    </div>
 
                   <div class="input-group" style="margin-top:12px;">
                     <label for="trasteoDesc">Descripción de lo que vas a llevar</label>
                     <textarea id="trasteoDesc" class="trasteo-textarea" rows="2" placeholder="Ej. Nevera pequeña, 4 cajas y un escritorio" required></textarea>
-                  </div>
+    </div>
 
                   <button type="submit" class="cta-btn">
                     <span>Solicitar servicio</span>
@@ -188,9 +299,9 @@
                     </svg>
                   </button>
                 </form>
-              </div>
-            </div>
-          </div>
+    </div>
+    </div>
+    </div>
         </section>
 
         <!-- VISTA BUSCAR -->
@@ -202,7 +313,7 @@
               <path d="m21 21-4.3-4.3"/>
             </svg>
             <input type="text" id="searchInput" placeholder="Busca cemento, varillas, muebles..." />
-          </div>
+    </div>
           <div class="cards-list" id="searchResults"></div>
         </section>
 
@@ -215,17 +326,21 @@
         <!-- VISTA PERFIL -->
         <section id="tab-profile" class="tab-view">
           <div class="user-profile-card">
-            <div class="avatar-circle">DC</div>
+            <div class="avatar-circle" id="profileAvatar">DC</div>
             <div>
-              <h3>Don Carlos</h3>
-              <p>Cartago, Valle del Cauca</p>
-            </div>
-          </div>
+              <h3 id="profileName">Don Carlos</h3>
+              <p id="profileCity">Cartago, Valle del Cauca</p>
+    </div>
+    </div>
           <div class="profile-menu">
+            <div class="menu-item"><span>Documento</span><strong id="profileDocLabel">C.C. 1.112.456.789</strong></div>
+            <div class="menu-item"><span>Celular</span><strong id="profilePhoneLabel">312 456 7890</strong></div>
+            <div class="menu-item"><span>Correo</span><strong id="profileEmailLabel">carlos@tukargo.co</strong></div>
             <div class="menu-item"><span>Dirección predeterminada</span><strong id="profileAddressLabel">Calle 10 # 4-15, El Ciprés</strong></div>
             <div class="menu-item"><span>Métodos de pago</span><strong>Efectivo / Nequi / Daviplata</strong></div>
             <div class="menu-item"><span>Capacidad Motocarro</span><strong>Hasta 550 kg</strong></div>
-          </div>
+    </div>
+          <button type="button" class="logout-btn" id="logoutBtn">Cerrar sesión</button>
         </section>
 
         <!-- VISTA DETALLE DE TIENDA (PRODUCTOS CON - 1 + Y PESO) -->
@@ -243,16 +358,16 @@
             <div class="weight-meter-top">
               <span>Capacidad del motocarro</span>
               <strong id="weightMeterLabel">0 / 550 kg</strong>
-            </div>
+    </div>
             <div class="weight-bar-bg">
               <div class="weight-bar-fill" id="weightBarFill" style="width:0%"></div>
-            </div>
-          </div>
+    </div>
+    </div>
 
           <div class="section-header" style="margin-top:14px;">
             <h2>Productos disponibles</h2>
             <span class="section-count" id="productsCount"></span>
-          </div>
+    </div>
 
           <div class="products-list" id="productsList"></div>
 
@@ -260,9 +375,9 @@
             <div class="cart-summary">
               <span id="cartItemsLabel">0 productos</span>
               <strong id="cartTotalLabel">$0</strong>
-            </div>
+    </div>
             <button class="cart-cta" id="goToCartBtn" type="button">Ver carrito</button>
-          </div>
+    </div>
         </section>
 
         <!-- VISTA CARRITO / FACTURA Y PAGO -->
@@ -280,7 +395,7 @@
             <div class="checkout-route-item">
               <span class="route-tag pickup">Recogida (Tienda)</span>
               <strong id="checkoutPickupAddr">—</strong>
-            </div>
+    </div>
             <div class="checkout-route-item" style="margin-top:10px;">
               <label for="cityTripSelect" style="font-size:12px;font-weight:800;color:#0F2942;margin-bottom:4px;">Tipo de viaje / Ciudad de destino</label>
               <select id="cityTripSelect" class="city-select">
@@ -293,17 +408,17 @@
               </select>
               <div id="otherKmBox" class="hidden" style="margin-top:8px;">
                 <input type="number" id="otherKmInput" class="addr-edit-input" style="width:100%;margin-top:0;" min="1" max="300" placeholder="Distancia aprox. en km (ej. 20 km → $3.389,8/km)" />
-              </div>
-            </div>
+    </div>
+    </div>
             <div class="checkout-route-item" style="margin-top:10px;">
               <div style="display:flex;justify-content:space-between;align-items:center;">
                 <span class="route-tag dropoff">Entrega (Tu dirección)</span>
                 <button type="button" class="link-btn" id="toggleEditAddrBtn">Cambiar dirección</button>
-              </div>
+    </div>
               <strong id="checkoutDropoffAddr">—</strong>
               <input type="text" id="checkoutAddrInput" class="addr-edit-input hidden" placeholder="Escribe la nueva dirección de entrega..." />
-            </div>
-          </div>
+    </div>
+    </div>
 
           <div class="checkout-card" style="margin-top:12px;">
             <h3 class="checkout-subtitle">Detalle de factura</h3>
@@ -312,28 +427,28 @@
             <div class="invoice-row">
               <span>Subtotal productos</span>
               <strong id="invoiceSubtotal">$0</strong>
-            </div>
+    </div>
             <div class="invoice-row">
               <span>Domicilio base (<span id="invoiceWeight">0 kg</span>)</span>
               <strong id="invoiceDelivery">$0</strong>
-            </div>
+    </div>
             <div class="invoice-row">
               <span>Tarifa adicional al conductor</span>
               <strong id="invoiceDriverBonus">$0</strong>
-            </div>
+    </div>
             <div class="invoice-row hidden" id="delicateRow">
               <span>Manejo de producto delicado</span>
               <strong id="invoiceDelicate">$0</strong>
-            </div>
+    </div>
             <div class="invoice-row">
               <span>Propina para el motocarro</span>
               <strong id="invoiceTip">$0</strong>
-            </div>
+    </div>
             <div class="invoice-row total">
               <span>Total a pagar</span>
               <strong id="invoiceTotal">$0</strong>
-            </div>
-          </div>
+    </div>
+    </div>
 
           <div class="checkout-card" style="margin-top:12px;">
             <h3 class="checkout-subtitle">¿Deseas ofrecer una propina al motocarro?</h3>
@@ -342,21 +457,21 @@
               <button type="button" class="tip-opt" data-tip="3000">+$3.000</button>
               <button type="button" class="tip-opt" data-tip="5000">+$5.000</button>
               <button type="button" class="tip-opt" data-tip="10000">+$10.000</button>
-            </div>
-          </div>
+    </div>
+    </div>
 
           <div class="checkout-card" style="margin-top:12px;">
             <h3 class="checkout-subtitle">Elige tu forma de pago</h3>
             <div class="prepay-alert hidden" id="prepayNotice">
               🔒 Tu pedido supera los <strong>$300.000</strong>. Debes realizar el pago anticipado antes de enlazar el motocarro.
-            </div>
+    </div>
             <div class="payment-options" id="paymentOptions">
               <button type="button" class="pay-opt active" data-pay="Efectivo contraentrega">💵 Efectivo</button>
               <button type="button" class="pay-opt" data-pay="Nequi">📱 Nequi</button>
               <button type="button" class="pay-opt" data-pay="Daviplata">📲 Daviplata</button>
               <button type="button" class="pay-opt" data-pay="Tarjeta">💳 Tarjeta</button>
-            </div>
-          </div>
+    </div>
+    </div>
 
           <button class="cta-btn" id="confirmOrderBtn" type="button" style="margin-top:16px;margin-bottom:24px;">
             <span>Confirmar y enlazar Motocarro</span>
@@ -405,14 +520,15 @@
           <span>Perfil</span>
         </button>
       </nav>
+    </div><!-- fin mainAppShell -->
 
       <!-- Modal / Bottom Sheet interactivo -->
       <div class="modal-backdrop hidden" id="modalBackdrop">
         <div class="bottom-sheet" id="bottomSheet">
           <div class="sheet-handle"></div>
           <div id="sheetContent"></div>
-        </div>
-      </div>
+    </div>
+    </div>
 
       <!-- Lightbox para ver imagen del producto en grande y ficha técnica -->
       <div class="lightbox-backdrop hidden" id="imageLightbox">
@@ -423,9 +539,13 @@
             <h4 id="lightboxTitle"></h4>
             <p id="lightboxDesc" style="margin-top:4px;font-size:12.5px;color:#4B5563;"></p>
             <div class="specs-grid" id="lightboxSpecs"></div>
-          </div>
-        </div>
-      </div>
+    </div>
+    </div>
+    </div>
+    </div>
+  </div>
+
+      <div class="toast-pill hidden" id="toastPill"></div>
     </div>
   </div>
 
