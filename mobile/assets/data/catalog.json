@@ -1,0 +1,288 @@
+{
+  "version": 1,
+  "note": "Catálogo editable. Para agregar una tienda o producto copie un bloque existente. Las fotos van en mobile/assets/img/ y se referencian como assets/img/archivo.jpg; si image es null se muestra un recuadro neutro.",
+  "stores": [
+    {
+      "id": "f1",
+      "kind": "hardware",
+      "name": "Ferretería El Constructor",
+      "address": "Cra 5 # 12-40, Centro, Cartago",
+      "distance_km": 1.2,
+      "tagline": "Cemento, varillas, tubos PVC y herramientas",
+      "image": "assets/img/ferreteria1.jpg",
+      "products": [
+        {
+          "id": "p1",
+          "name": "Cemento Gris 50 kg",
+          "description": "Cemento Portland uso general para morteros, pisos, placas y mampostería.",
+          "weight_kg": 50,
+          "dimensions": "60 x 40 x 15 cm",
+          "coverage": "1.5 m² (pañete 2cm)",
+          "specs": "Resistencia 28 MPa • Norma NTC 121",
+          "price": 32500,
+          "fragile": false,
+          "image": "assets/img/prod-cemento.jpg"
+        },
+        {
+          "id": "p2",
+          "name": "Tubo PVC Sanitario 1/2\" x 6m",
+          "description": "Tubería rígida de PVC para conducción de agua fría a presión en obra.",
+          "weight_kg": 4,
+          "dimensions": "600 x 2.1 cm",
+          "coverage": "6 metros lineales",
+          "specs": "Presión 250 PSI • Unión soldada",
+          "price": 18900,
+          "fragile": false,
+          "image": "assets/img/prod-tubo-pvc.jpg"
+        },
+        {
+          "id": "p3",
+          "name": "Varilla Corrugada 3/8\" x 6m",
+          "description": "Acero de refuerzo corrugado para columnas, vigas y losas estructurales.",
+          "weight_kg": 7,
+          "dimensions": "600 x 0.95 cm",
+          "coverage": "6 metros lineales",
+          "specs": "Grado 60 • Sismo resistente NTC 2289",
+          "price": 24000,
+          "fragile": false,
+          "image": "assets/img/prod-varilla.jpg"
+        },
+        {
+          "id": "p4",
+          "name": "Pintura Vinilo Blanco 5 Gal",
+          "description": "Pintura acrílica lavable de alto cubrimiento para muros interiores y fachadas.",
+          "weight_kg": 24,
+          "dimensions": "38 x 30 x 30 cm",
+          "coverage": "45 a 55 m² (2 manos)",
+          "specs": "Tipo 1 • Secado rápido 1 hora",
+          "price": 145000,
+          "fragile": true,
+          "image": "assets/img/prod-pintura.jpg"
+        },
+        {
+          "id": "p5",
+          "name": "Martillo Carpintero",
+          "description": "Martillo de uña curva con cabeza de acero forjado y mango ergonómico.",
+          "weight_kg": 1,
+          "dimensions": "33 x 13 x 3 cm",
+          "coverage": null,
+          "specs": "Cabeza 16 oz • Mango fibra de vidrio",
+          "price": 29500,
+          "fragile": false,
+          "image": "assets/img/prod-martillo.jpg"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "kind": "hardware",
+      "name": "Depósito y Ferretería La 14",
+      "address": "Calle 14 # 8-22, Cartago",
+      "distance_km": 2.8,
+      "tagline": "Arena, ladrillo, tejas y alambre",
+      "image": "assets/img/ferreteria2.jpg",
+      "products": [
+        {
+          "id": "p7",
+          "name": "Ladrillo Farol x 50 und",
+          "description": "Bloque cerámico liviano ideal para muros divisorios y fachadas.",
+          "weight_kg": 110,
+          "dimensions": "30 x 20 x 10 cm (c/u)",
+          "coverage": "3.8 m² por paquete",
+          "specs": "Arcilla cocida • 13 und/m²",
+          "price": 68000,
+          "fragile": false,
+          "image": "assets/img/prod-ladrillo.jpg"
+        },
+        {
+          "id": "p8",
+          "name": "Arena de Río Lavada",
+          "description": "Agregado fino limpio para mezcla de revoque, pega de ladrillo y concretos.",
+          "weight_kg": 40,
+          "dimensions": "65 x 42 x 18 cm",
+          "coverage": "1.2 m² (mortero 2cm)",
+          "specs": "Granulometría 0-4 mm • Libre de arcilla",
+          "price": 9500,
+          "fragile": false,
+          "image": "assets/img/prod-arena.jpg"
+        },
+        {
+          "id": "p9",
+          "name": "Teja Zinc Ondulada 3.05m",
+          "description": "Lámina metálica galvanizada resistente a la corrosión para cubiertas.",
+          "weight_kg": 12,
+          "dimensions": "305 x 80 cm",
+          "coverage": "2.15 m² útiles",
+          "specs": "Calibre 34 • Acero galvanizado",
+          "price": 42000,
+          "fragile": false,
+          "image": "assets/img/prod-teja-zinc.jpg"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "kind": "hardware",
+      "name": "Ferretería Cartago Centro",
+      "address": "Cra 4 # 10-55, Centro, Cartago",
+      "distance_km": 3.6,
+      "tagline": "Perfiles metálicos, cemento y eléctricos",
+      "image": "assets/img/ferreteria3.jpg",
+      "products": [
+        {
+          "id": "p11",
+          "name": "Perfil Metálico C 100x50x6m",
+          "description": "Correa estructural metálica para cubiertas, pérgolas y estructuras livianas.",
+          "weight_kg": 28,
+          "dimensions": "600 x 10 x 5 cm",
+          "coverage": "6 metros lineales",
+          "specs": "Calibre 16 (1.5 mm) • Acero A36",
+          "price": 89000,
+          "fragile": false,
+          "image": "assets/img/prod-perfil.jpg"
+        },
+        {
+          "id": "p12",
+          "name": "Rollo Cable Eléctrico #12 (100m)",
+          "description": "Conductor de cobre aislado THHN/THWN para instalaciones residenciales.",
+          "weight_kg": 6,
+          "dimensions": "32 x 32 x 12 cm",
+          "coverage": "100 metros lineales",
+          "specs": "600V • 90°C • Certificado RETIE",
+          "price": 138000,
+          "fragile": false,
+          "image": "assets/img/prod-cable.jpg"
+        },
+        {
+          "id": "p13",
+          "name": "Pulidora Angular 4 1/2\"",
+          "description": "Herramienta eléctrica de alto rendimiento para corte y desbaste de metal.",
+          "weight_kg": 3,
+          "dimensions": "31 x 12 x 10 cm",
+          "coverage": null,
+          "specs": "850W • 11.000 RPM • 110V",
+          "price": 185000,
+          "fragile": true,
+          "image": "assets/img/prod-pulidora.jpg"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "kind": "furniture",
+      "name": "Muebles del Valle",
+      "address": "Av. Bolívar # 15-10, Cartago",
+      "distance_km": 1.6,
+      "tagline": "Salas, comedores y colchones",
+      "image": null,
+      "products": [
+        {
+          "id": "pm1",
+          "name": "Sofá 3 Puestos Tela Gris",
+          "description": "Sofá moderno tapizado en tela antifluido con estructura en madera sajo.",
+          "weight_kg": 65,
+          "dimensions": "210 x 88 x 82 cm",
+          "coverage": "Espacio sala: 1.9 m²",
+          "specs": "Espuma D26 • Patas madera roble",
+          "price": 980000,
+          "fragile": false,
+          "image": null
+        },
+        {
+          "id": "pm2",
+          "name": "Mesa de Centro Roble",
+          "description": "Mesa auxiliar rectangular en madera maciza con repisa inferior.",
+          "weight_kg": 22,
+          "dimensions": "110 x 60 x 45 cm",
+          "coverage": "Espacio piso: 0.7 m²",
+          "specs": "Madera Roble • Acabado mate",
+          "price": 240000,
+          "fragile": false,
+          "image": null
+        },
+        {
+          "id": "pm3",
+          "name": "Colchón Semidoble Ortopédico",
+          "description": "Colchón firme con resortes Bonnell y acolchado pillow top.",
+          "weight_kg": 30,
+          "dimensions": "190 x 120 x 26 cm",
+          "coverage": "Área: 2.28 m² (120x190)",
+          "specs": "Firmeza Media-Alta • Garantía 5 años",
+          "price": 520000,
+          "fragile": false,
+          "image": null
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "kind": "furniture",
+      "name": "Carpintería y Hogar Zaragoza",
+      "address": "Cra 4 # 22-18, Zaragoza, Cartago",
+      "distance_km": 2.4,
+      "tagline": "Camas, clósets y escritorios",
+      "image": null,
+      "products": [
+        {
+          "id": "pm4",
+          "name": "Escritorio Home Office 120cm",
+          "description": "Escritorio amplio con estructura metálica y superficie melamínica.",
+          "weight_kg": 28,
+          "dimensions": "120 x 60 x 75 cm",
+          "coverage": "Espacio piso: 0.72 m²",
+          "specs": "Soporta 60 kg • Fácil armado",
+          "price": 310000,
+          "fragile": false,
+          "image": null
+        },
+        {
+          "id": "pm5",
+          "name": "Base Cama Doble Madera",
+          "description": "Base cama dividida tapizada en lino gris con patas antideslizantes.",
+          "weight_kg": 45,
+          "dimensions": "190 x 140 x 32 cm",
+          "coverage": "Área: 2.66 m² (140x190)",
+          "specs": "Madera pino inmunizada • 2 cuerpos",
+          "price": 360000,
+          "fragile": false,
+          "image": null
+        }
+      ]
+    },
+    {
+      "id": "m3",
+      "kind": "furniture",
+      "name": "Diseños & Salas El Parque",
+      "address": "Calle 11 # 5-40, Cartago",
+      "distance_km": 3.2,
+      "tagline": "Comedores 4 puestos y poltronas",
+      "image": null,
+      "products": [
+        {
+          "id": "pm6",
+          "name": "Comedor 4 Puestos Madera & Vidrio",
+          "description": "Juego de comedor con 4 sillas acolchadas y cubierta en vidrio templado.",
+          "weight_kg": 58,
+          "dimensions": "120 x 80 x 76 cm",
+          "coverage": "Espacio comedor: 2.4 m²",
+          "specs": "Vidrio 10 mm • 4 sillas tapizadas",
+          "price": 1150000,
+          "fragile": true,
+          "image": null
+        },
+        {
+          "id": "pm7",
+          "name": "Poltrona Decorativa Terciopelo",
+          "description": "Silla individual ergonómica ideal para sala o habitación principal.",
+          "weight_kg": 18,
+          "dimensions": "80 x 78 x 82 cm",
+          "coverage": "Espacio piso: 0.64 m²",
+          "specs": "Tela terciopelo • Patas doradas",
+          "price": 490000,
+          "fragile": false,
+          "image": null
+        }
+      ]
+    }
+  ]
+}

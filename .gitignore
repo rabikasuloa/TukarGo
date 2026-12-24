@@ -13,9 +13,9 @@ mobile/build/
 mobile/.pub-cache/
 mobile/.idea/
 mobile/*.iml
-mobile/android/local.properties
-mobile/android/.gradle/
-mobile/android/key.properties
+# Las carpetas de plataforma se generan con mobile/tool/prepare_android.sh
+mobile/android/
+mobile/ios/
 *.jks
 *.keystore
 

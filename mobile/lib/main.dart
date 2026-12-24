@@ -1,22 +1,5 @@
-import 'package:flutter/material.dart';
+import 'main_cliente.dart' as cliente;
 
-import 'screens/orders_screen.dart';
-
-void main() => runApp(const TukarGoApp());
-
-class TukarGoApp extends StatelessWidget {
-  const TukarGoApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'TukarGo',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorSchemeSeed: const Color(0xFFFF6B00),
-        useMaterial3: true,
-      ),
-      home: const OrdersScreen(),
-    );
-  }
-}
+/// Punto de entrada por defecto: la app Cliente.
+/// La app Motocarrero arranca con `-t lib/main_motocarrero.dart`.
+void main() => cliente.main();
