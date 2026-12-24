@@ -32,10 +32,10 @@ const RANKS_CONFIG = {
 const driverState = {
   online: true,
   rank: 'verificado',
-  earnings: 87000,
+  earnings: 0,
   appOwesDriver: 0,
   debt: 0,
-  tripsCount: 3,
+  tripsCount: 0,
   assignedOffer: null,
   driver: {
     name: 'Jhonatan Ruiz',
@@ -43,45 +43,9 @@ const driverState = {
     plate: 'MTC-482',
     phone: '315 890 1234'
   },
-  requests: [
-    {
-      id: 'req-demo-1',
-      title: 'Ferretería El Constructor',
-      pickupAddress: 'Cra 5 # 12-40, Centro, Cartago',
-      dropoffAddress: 'Calle 10 # 4-15, Barrio El Ciprés, Cartago',
-      detail: '3x Cemento Gris Argos 50 kg, 2x Tubo PVC 1/2"',
-      weightKg: 158,
-      payToDriver: 35000,
-      totalCollected: 170300, // Cobra $170.300 en efectivo ($135.300 materiales + $35.000 domicilio)
-      paymentMethod: 'Efectivo contraentrega',
-      delicate: false,
-      storeCode: '3104',
-      pickupCode: '6520',
-      deliveryCode: '4829',
-      isLive: false
-    },
-    {
-      id: 'req-demo-2',
-      title: 'Bodega PVC & Cielorrasos del Valle',
-      pickupAddress: 'Calle 16 # 6-30, Cartago',
-      dropoffAddress: 'Cra 4 # 22-18, Zaragoza, Cartago',
-      detail: '2x Lámina Cielorraso PVC Blanco, 1x Perfil Omega',
-      weightKg: 76,
-      payToDriver: 27000,
-      paymentMethod: 'Nequi (Pago anticipado ✓)',
-      delicate: false,
-      storeCode: '1942',
-      pickupCode: '8407',
-      deliveryCode: '7314',
-      isLive: false
-    }
-  ],
+  requests: [],
   activeTrip: null,
-  history: [
-    { title: 'Alkomprar Cartago → El Ciprés', detail: 'Nevera No Frost 360L • 68 kg', amount: 35000 },
-    { title: 'Depósito La 14 → Zaragoza', detail: 'Ladrillo Farol + Arena • 150 kg', amount: 30000 },
-    { title: 'Trasteo Cartago Centro', detail: 'Escritorio y 4 cajas • 55 kg', amount: 22000 }
-  ]
+  history: []
 };
 
 function formatCOP(val) {
@@ -777,6 +741,112 @@ document.getElementById('onlineToggleBtn').addEventListener('click', () => {
 
 let pendingOtpCode = '';
 let smsBannerTimer = null;
+let cardUploaded = false;
+let faceVerified = false;
+
+const drvTabLoginBtn = document.getElementById('drvTabLoginBtn');
+const drvTabRegBtn = document.getElementById('drvTabRegBtn');
+const driverLoginForm = document.getElementById('driverLoginForm');
+const driverRegisterForm = document.getElementById('driverRegisterForm');
+const driverOtpForm = document.getElementById('driverOtpForm');
+
+function enterDriverDashboard() {
+  document.getElementById('smsBanner').classList.add('hidden');
+  document.getElementById('drvAvatar').textContent = driverState.driver.initials;
+  document.getElementById('drvHeaderName').textContent = driverState.driver.name;
+  document.getElementById('drvHeaderPlate').textContent = `Motocarro ${driverState.driver.plate} • 550 kg`;
+  document.getElementById('vehDriver').textContent = driverState.driver.name;
+  document.getElementById('vehPlate').textContent = driverState.driver.plate;
+
+  document.getElementById('driverAuthScreen').classList.add('hidden');
+  document.getElementById('driverShell').classList.remove('hidden');
+  playDriverBeep('ok');
+}
+
+if (location.search.includes('autologin=1')) {
+  enterDriverDashboard();
+}
+
+drvTabLoginBtn.addEventListener('click', () => {
+  drvTabLoginBtn.classList.add('active');
+  drvTabRegBtn.classList.remove('active');
+  driverLoginForm.classList.remove('hidden');
+  driverRegisterForm.classList.add('hidden');
+  driverOtpForm.classList.add('hidden');
+});
+
+drvTabRegBtn.addEventListener('click', () => {
+  drvTabRegBtn.classList.add('active');
+  drvTabLoginBtn.classList.remove('active');
+  driverRegisterForm.classList.remove('hidden');
+  driverLoginForm.classList.add('hidden');
+  driverOtpForm.classList.add('hidden');
+});
+
+document.getElementById('drvQuickDemoBtn').addEventListener('click', () => {
+  enterDriverDashboard();
+  showDrvToast('Bienvenido Jhonatan Ruiz ✓');
+});
+
+// Foto de Tarjeta de Propiedad
+document.getElementById('uploadCardBtn').addEventListener('click', () => {
+  document.getElementById('regCardFile').click();
+});
+document.getElementById('regCardFile').addEventListener('change', (e) => {
+  if (e.target.files && e.target.files[0]) {
+    cardUploaded = true;
+    document.getElementById('cardStatus').textContent = `✓ Tarjeta cargada: ${e.target.files[0].name}`;
+    document.getElementById('cardStatus').classList.remove('hidden');
+    playDriverBeep('ok');
+  }
+});
+document.getElementById('simCardBtn').addEventListener('click', () => {
+  cardUploaded = true;
+  document.getElementById('cardStatus').textContent = '✓ Tarjeta de propiedad verificada';
+  document.getElementById('cardStatus').classList.remove('hidden');
+  playDriverBeep('ok');
+  showDrvToast('Foto de tarjeta de propiedad capturada ✓');
+});
+
+// Reconocimiento Facial
+document.getElementById('startFaceBtn').addEventListener('click', async () => {
+  const oval = document.getElementById('faceOval');
+  const icon = document.getElementById('faceIcon');
+  const video = document.getElementById('faceVideo');
+  const status = document.getElementById('faceStatus');
+  const btn = document.getElementById('startFaceBtn');
+
+  oval.classList.add('scanning');
+  btn.textContent = 'Escaneando rostro...';
+  btn.disabled = true;
+
+  let stream = null;
+  try {
+    if (navigator.mediaDevices?.getUserMedia) {
+      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } });
+      video.srcObject = stream;
+      video.classList.remove('hidden');
+      icon.classList.add('hidden');
+    }
+  } catch (_) {}
+
+  setTimeout(() => {
+    if (stream) {
+      stream.getTracks().forEach((t) => t.stop());
+      video.classList.add('hidden');
+      icon.classList.remove('hidden');
+    }
+    oval.classList.remove('scanning');
+    oval.classList.add('verified');
+    icon.textContent = '✓';
+    faceVerified = true;
+    status.classList.remove('hidden');
+    btn.textContent = '✓ Rostro verificado';
+    btn.disabled = false;
+    playDriverBeep('ok');
+    showDrvToast('Reconocimiento facial exitoso ✓');
+  }, 1100);
+});
 
 function sendSmsVerificationCode(phone) {
   pendingOtpCode = String(Math.floor(1000 + Math.random() * 9000));
@@ -789,8 +859,27 @@ function sendSmsVerificationCode(phone) {
   smsBannerTimer = setTimeout(() => banner.classList.add('hidden'), 8000);
 }
 
-document.getElementById('driverLoginForm').addEventListener('submit', (e) => {
+driverLoginForm.addEventListener('submit', (e) => {
   e.preventDefault();
+  const idVal = document.getElementById('drvLoginId').value.trim();
+  driverState.driver.phone = idVal;
+  driverLoginForm.classList.add('hidden');
+  driverOtpForm.classList.remove('hidden');
+  document.getElementById('drvOtpInput').value = '';
+  sendSmsVerificationCode(idVal);
+});
+
+driverRegisterForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!cardUploaded) {
+    showDrvToast('Falta subir la foto de la tarjeta de propiedad');
+    return;
+  }
+  if (!faceVerified) {
+    showDrvToast('Falta completar el reconocimiento facial');
+    return;
+  }
+
   const name = document.getElementById('drvName').value.trim();
   const plate = document.getElementById('drvPlate').value.trim().toUpperCase();
   const phone = document.getElementById('drvPhone').value.trim();
@@ -801,8 +890,8 @@ document.getElementById('driverLoginForm').addEventListener('submit', (e) => {
   driverState.driver.phone = phone;
   driverState.driver.initials = initials;
 
-  document.getElementById('driverLoginForm').classList.add('hidden');
-  document.getElementById('driverOtpForm').classList.remove('hidden');
+  driverRegisterForm.classList.add('hidden');
+  driverOtpForm.classList.remove('hidden');
   document.getElementById('drvOtpInput').value = '';
   sendSmsVerificationCode(phone);
 });
@@ -813,8 +902,10 @@ document.getElementById('resendOtpBtn').addEventListener('click', () => {
 });
 
 document.getElementById('backToDriverFormBtn').addEventListener('click', () => {
-  document.getElementById('driverOtpForm').classList.add('hidden');
-  document.getElementById('driverLoginForm').classList.remove('hidden');
+  driverOtpForm.classList.add('hidden');
+  driverLoginForm.classList.remove('hidden');
+  drvTabLoginBtn.classList.add('active');
+  drvTabRegBtn.classList.remove('active');
   document.getElementById('smsBanner').classList.add('hidden');
 });
 

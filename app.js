@@ -578,24 +578,7 @@ const state = {
   cityBaseFee: 25000,
   otherKm: 0,
   intercityName: 'Cartago',
-  orders: [
-    {
-      id: 'ord-1',
-      title: 'Ferretería El Constructor',
-      detail: '3x Cemento Gris Argos 50 kg, 2x Tubo PVC 1/2" • Efectivo',
-      pickupLabel: 'El Constructor',
-      pickupAddress: 'Cra 5 # 12-40, Centro, Cartago',
-      dropoffLabel: 'Barrio El Ciprés',
-      dropoffAddress: 'Calle 10 # 4-15, Barrio El Ciprés, Cartago',
-      step: 1,
-      deliveryCode: '4829',
-      driver: {
-        name: 'Jhonatan Ruiz',
-        initials: 'JR',
-        plate: 'Motocarro MTC-482 • 4.9 ★'
-      }
-    }
-  ]
+  orders: []
 };
 
 let activeStore = null;

@@ -15,6 +15,7 @@
     <a href="appclientes.html" class="eco-link-web" target="_blank">AppClientes</a>
     <a href="appmotocarros.html" class="eco-link-web" target="_blank">AppMotocarros</a>
     <a href="portalempresas.html" class="eco-link-web active">PortalEmpresas</a>
+    <a href="demo.html" class="eco-link-web" style="background:#059669;color:#fff;">🎬 Demo 3 Apps</a>
   </nav>
   <!-- PANTALLA DE INSCRIPCIÓN / INGRESO EMPRESA -->
   <div id="companyAuthView" class="auth-wrap">
@@ -23,11 +24,33 @@
         <img src="assets/tukargo-logo.jpg" alt="TuKarGO" />
         <div>
           <h1>TuKar<span>GO</span> Empresas</h1>
-          <p>Inscribe tu ferretería, bodega o almacén y despacha pedidos en motocarro.</p>
+          <p>Ingresa a tu comercio o registra tu ferretería, bodega o almacén.</p>
         </div>
       </div>
 
-      <form id="companyRegisterForm" class="form-grid">
+      <div class="comp-auth-tabs" role="tablist">
+        <button type="button" class="comp-auth-tab active" id="compTabLoginBtn">Ingresar</button>
+        <button type="button" class="comp-auth-tab" id="compTabRegBtn">Registrar empresa</button>
+      </div>
+
+      <!-- Formulario Ingresar Empresa -->
+      <form id="companyLoginForm" class="form-grid">
+        <div class="field full">
+          <label for="compLoginId">NIT o correo de la empresa</label>
+          <input type="text" id="compLoginId" placeholder="Ej. 900.123.456-1 o ferreteria@correo.com" required />
+        </div>
+        <div class="field full">
+          <label for="compLoginPass">Contraseña</label>
+          <input type="password" id="compLoginPass" placeholder="••••••••" required />
+        </div>
+        <div class="field full actions-row">
+          <button type="submit" class="btn-primary">Ingresar al portal</button>
+          <button type="button" class="btn-secondary" id="demoCompanyBtn">Entrar como Ferretería El Constructor (Demo)</button>
+        </div>
+      </form>
+
+      <!-- Formulario Registrar Empresa -->
+      <form id="companyRegisterForm" class="form-grid hidden">
         <div class="field full">
           <label for="compName">Nombre de la empresa o ferretería</label>
           <input type="text" id="compName" placeholder="Ej. Ferretería La Economía" required />
@@ -58,9 +81,18 @@
           <input type="text" id="compAddress" placeholder="Ej. Cra 5 # 12-40, Centro, Cartago" required />
         </div>
 
+        <div class="field">
+          <label for="compEmail">Correo electrónico</label>
+          <input type="email" id="compEmail" placeholder="contacto@ferreteria.com" required />
+        </div>
+
+        <div class="field">
+          <label for="compPass">Contraseña</label>
+          <input type="password" id="compPass" placeholder="Mín. 4 caracteres" minlength="4" required />
+        </div>
+
         <div class="field full actions-row">
-          <button type="submit" class="btn-primary">Inscribir empresa e ingresar</button>
-          <button type="button" class="btn-secondary" id="demoCompanyBtn">Entrar como Ferretería El Constructor (Demo)</button>
+          <button type="submit" class="btn-primary">Registrar empresa e ingresar</button>
         </div>
       </form>
     </div>
@@ -83,6 +115,7 @@
           <strong id="dailyStoreCode">3104</strong>
           <button type="button" id="regenDailyCodeBtn" title="Generar nuevo código">↻</button>
         </div>
+        <button type="button" id="supportBtn" class="btn-logout" style="border-color:#34D399;color:#A7F3D0;">🎧 Soporte IA</button>
         <button type="button" class="btn-logout" id="compLogoutBtn">Salir</button>
       </div>
     </header>
@@ -157,5 +190,6 @@
 
   <div class="toast hidden" id="compToast"></div>
   <script src="empresas.js?v=1"></script>
+  <script src="soporte-ia.js?v=1"></script>
 </body>
 </html>

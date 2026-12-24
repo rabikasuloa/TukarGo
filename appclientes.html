@@ -28,7 +28,7 @@
     </div>
 
       <!-- PANTALLA DE INGRESO / REGISTRO TuKarGO -->
-      <section class="auth-screen" id="authScreen">
+      <section class="auth-screen hidden" id="authScreen">
         <div class="auth-hero">
           <img src="assets/tukargo-logo.jpg" alt="TuKarGO Motocarros" class="brand-logo-img" />
           <p style="margin-top:8px;">Ferreterías, materiales y trasteos en motocarro al instante.</p>
@@ -116,8 +116,8 @@
     </div>
       </section>
 
-      <!-- APP PRINCIPAL (se muestra tras ingresar o registrarse) -->
-      <div class="app-shell hidden" id="mainAppShell">
+      <!-- APP PRINCIPAL (inicia directo sin registro) -->
+      <div class="app-shell" id="mainAppShell">
       <!-- Header Superior -->
       <header class="app-header">
         <button class="location-btn" id="locationBtn" type="button">
@@ -136,6 +136,9 @@
         <div style="display:flex;align-items:center;gap:8px;">
           <button class="notif-btn" id="soundToggleBtn" type="button" aria-label="Sonidos" title="Activar o silenciar sonidos">
             <span id="soundIcon" style="font-size:15px;">🔊</span>
+          </button>
+          <button class="notif-btn" id="supportBtn" type="button" aria-label="Soporte Técnico IA" title="Soporte Técnico IA">
+            <span style="font-size:16px;">🎧</span>
           </button>
           <button class="notif-btn" id="notifBtn" type="button" aria-label="Notificaciones">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -540,5 +543,6 @@
   </div>
 
   <script src="app.js?v=2"></script>
+  <script src="soporte-ia.js?v=1"></script>
 </body>
 </html>

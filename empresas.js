@@ -10,32 +10,7 @@ const companyState = {
     address: 'Cra 5 # 12-40, Centro, Cartago'
   },
   dailyCode: '3104',
-  orders: [
-    {
-      id: 'ord-emp-1',
-      arrivalNum: 1,
-      arrivalTime: '10:12 a. m.',
-      title: 'Ferretería El Constructor',
-      detail: '3x Cemento Gris Argos 50 kg, 2x Tubo PVC 1/2"',
-      weightKg: 158,
-      pickupCode: '6520',
-      driverName: 'Jhonatan Ruiz',
-      driverPlate: 'MTC-482',
-      status: 'En camino a recoger'
-    },
-    {
-      id: 'ord-emp-2',
-      arrivalNum: 2,
-      arrivalTime: '10:25 a. m.',
-      title: 'Ferretería El Constructor',
-      detail: '1x Pintura Vinilo Blanco 5 Gal, 2x Martillo Stanley',
-      weightKg: 26,
-      pickupCode: '8412',
-      driverName: 'Carlos Méndez',
-      driverPlate: 'MTC-319',
-      status: 'Pendiente de despacho'
-    }
-  ],
+  orders: [],
   products: [
     {
       id: 'p1',
@@ -81,6 +56,11 @@ function renderCompanyOrders() {
   list.innerHTML = '';
 
   // Organizadas por orden de llegada (1, 2, 3...)
+  if (companyState.orders.length === 0) {
+    list.innerHTML = `<div class="comp-order-card" style="text-align:center;color:#6B7280;padding:24px;">Esperando nuevas órdenes de clientes...</div>`;
+    return;
+  }
+
   const ordered = [...companyState.orders].sort((a, b) => a.arrivalNum - b.arrivalNum);
 
   ordered.forEach((ord) => {
@@ -133,7 +113,32 @@ function enterDashboard() {
   renderCompanyProducts();
 }
 
-document.getElementById('companyRegisterForm').addEventListener('submit', (e) => {
+const compTabLoginBtn = document.getElementById('compTabLoginBtn');
+const compTabRegBtn = document.getElementById('compTabRegBtn');
+const companyLoginForm = document.getElementById('companyLoginForm');
+const companyRegisterForm = document.getElementById('companyRegisterForm');
+
+compTabLoginBtn.addEventListener('click', () => {
+  compTabLoginBtn.classList.add('active');
+  compTabRegBtn.classList.remove('active');
+  companyLoginForm.classList.remove('hidden');
+  companyRegisterForm.classList.add('hidden');
+});
+
+compTabRegBtn.addEventListener('click', () => {
+  compTabRegBtn.classList.add('active');
+  compTabLoginBtn.classList.remove('active');
+  companyRegisterForm.classList.remove('hidden');
+  companyLoginForm.classList.add('hidden');
+});
+
+companyLoginForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  enterDashboard();
+  showCompToast('Bienvenido al Portal de Empresas ✓');
+});
+
+companyRegisterForm.addEventListener('submit', (e) => {
   e.preventDefault();
   const storeId = `custom-${Date.now()}`;
   companyState.company = {
@@ -253,3 +258,10 @@ window.addEventListener('storage', (e) => {
     try { handleClientOrder(JSON.parse(e.newValue)); } catch (_) {}
   }
 });
+
+if (location.search.includes('autologin=1')) {
+  enterDashboard();
+} else {
+  renderCompanyOrders();
+  renderCompanyProducts();
+}

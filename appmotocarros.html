@@ -27,32 +27,82 @@
         </div>
       </div>
 
-      <!-- PANTALLA INGRESO CONDUCTOR -->
+      <!-- PANTALLA INGRESO / REGISTRO CONDUCTOR -->
       <section class="auth-screen" id="driverAuthScreen">
         <div class="auth-hero">
           <img src="assets/tukargo-logo.jpg" alt="TuKarGO Motocarros" class="brand-logo-img" />
           <div class="driver-role-pill">Modo Conductor • Motocarro</div>
-          <p style="margin-top:6px;">Recibe carreras de ferreterías, bodegas y trasteos cerca de ti.</p>
         </div>
 
         <div class="auth-card">
+          <div class="auth-tabs" role="tablist">
+            <button type="button" class="auth-tab active" id="drvTabLoginBtn">Ya tengo cuenta</button>
+            <button type="button" class="auth-tab" id="drvTabRegBtn">Registrarme</button>
+          </div>
+
+          <!-- Ya tengo cuenta -->
           <form id="driverLoginForm" class="auth-form">
             <div class="input-group">
-              <label for="drvName">Nombre del conductor</label>
-              <div class="input-box"><input type="text" id="drvName" value="Jhonatan Ruiz" required /></div>
+              <label for="drvLoginId">Celular o placa del motocarro</label>
+              <div class="input-box"><input type="text" id="drvLoginId" value="315 890 1234" required /></div>
+            </div>
+            <div class="input-group" style="margin-top:10px;">
+              <label for="drvLoginPass">Contraseña</label>
+              <div class="input-box"><input type="password" id="drvLoginPass" value="123456" required /></div>
+            </div>
+            <button type="submit" class="cta-btn" style="margin-top:16px;">
+              <span>Enviar código al celular</span>
+            </button>
+            <button type="button" class="link-btn" id="drvQuickDemoBtn" style="margin-top:10px;width:100%;text-align:center;">
+              Entrar rápido (Jhonatan Ruiz — MTC-482)
+            </button>
+          </form>
+
+          <!-- Registrarme (con Tarjeta de Propiedad + Reconocimiento Facial) -->
+          <form id="driverRegisterForm" class="auth-form hidden">
+            <div class="input-group">
+              <label for="drvName">Nombre completo</label>
+              <div class="input-box"><input type="text" id="drvName" placeholder="Ej. Jhonatan Ruiz" required /></div>
             </div>
             <div class="auth-row-2" style="margin-top:10px;">
               <div class="input-group">
                 <label for="drvPlate">Placa</label>
-                <div class="input-box"><input type="text" id="drvPlate" value="MTC-482" required /></div>
+                <div class="input-box"><input type="text" id="drvPlate" placeholder="MTC-482" required /></div>
               </div>
               <div class="input-group">
                 <label for="drvPhone">Celular</label>
-                <div class="input-box"><input type="tel" id="drvPhone" value="315 890 1234" required /></div>
+                <div class="input-box"><input type="tel" id="drvPhone" placeholder="315 890 1234" required /></div>
               </div>
             </div>
-            <button type="submit" class="cta-btn" style="margin-top:18px;">
-              <span>Enviar código al celular</span>
+
+            <!-- Foto Tarjeta de Propiedad -->
+            <div class="verify-doc-box">
+              <label>1. Foto de Tarjeta de Propiedad del Motocarro</label>
+              <input type="file" id="regCardFile" accept="image/*" capture="environment" class="hidden" />
+              <div class="verify-actions">
+                <button type="button" class="verify-btn" id="uploadCardBtn">📷 Subir / Tomar foto</button>
+                <button type="button" class="verify-btn alt" id="simCardBtn">Simular foto</button>
+              </div>
+              <div class="verify-status hidden" id="cardStatus">✓ Tarjeta de propiedad cargada</div>
+            </div>
+
+            <!-- Reconocimiento Facial -->
+            <div class="verify-doc-box">
+              <label>2. Reconocimiento Facial del Conductor</label>
+              <div class="face-scanner-row">
+                <div class="face-oval" id="faceOval">
+                  <video id="faceVideo" class="hidden" autoplay playsinline muted></video>
+                  <span id="faceIcon">🧑</span>
+                </div>
+                <div style="flex:1;">
+                  <button type="button" class="verify-btn" id="startFaceBtn" style="width:100%;">👤 Iniciar escaneo facial</button>
+                  <div class="verify-status hidden" id="faceStatus" style="margin-top:6px;">✓ Rostro verificado</div>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="cta-btn" style="margin-top:14px;">
+              <span>Registrarme y validar SMS</span>
             </button>
           </form>
 
@@ -90,10 +140,13 @@
             </div>
           </div>
 
-          <button type="button" class="online-toggle online" id="onlineToggleBtn">
-            <span class="online-dot"></span>
-            <span id="onlineLabel">En línea</span>
-          </button>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <button type="button" id="supportBtn" aria-label="Soporte Técnico IA" title="Soporte Técnico IA" style="width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,0.28);background:rgba(255,255,255,0.12);color:#fff;cursor:pointer;font-size:15px;">🎧</button>
+            <button type="button" class="online-toggle online" id="onlineToggleBtn">
+              <span class="online-dot"></span>
+              <span id="onlineLabel">En línea</span>
+            </button>
+          </div>
         </header>
 
         <main class="app-content" id="driverContent">
@@ -255,5 +308,6 @@
   </div>
 
   <script src="motocarro.js?v=2"></script>
+  <script src="soporte-ia.js?v=1"></script>
 </body>
 </html>
